@@ -1,0 +1,2988 @@
+; opcode 0x00  end  handler 0x0eb42
+    0eb42: movw	r22, r6
+    0eb44: ldi	r24, 0x01	; 1
+    0eb46: call	0xd00e	;  0xd00e
+    0eb4a: ldi	r24, 0x3D	; 61
+    0eb4c: ldi	r25, 0x17	; 23
+    0eb4e: adiw	r28, 0x14	; 20
+    0eb50: in	r0, 0x3f	; 63
+    0eb52: cli
+    0eb54: out	0x3e, r29	; 62
+    0eb56: out	0x3f, r0	; 63
+    0eb58: out	0x3d, r28	; 61
+    0eb5a: pop	r29
+    0eb5c: pop	r28
+    0eb5e: pop	r17
+    0eb60: pop	r16
+    0eb62: pop	r15
+    0eb64: pop	r14
+    0eb66: pop	r13
+    0eb68: pop	r12
+    0eb6a: pop	r11
+    0eb6c: pop	r10
+    0eb6e: pop	r9
+    0eb70: pop	r8
+    0eb72: pop	r7
+    0eb74: pop	r6
+    0eb76: pop	r5
+    0eb78: pop	r4
+    0eb7a: pop	r3
+    0eb7c: pop	r2
+    0eb7e: ret
+    0eb80: ldi	r30, 0x6A	; 106
+
+; opcode 0x01  main_begin  handler 0x0d464
+    0d464: ldd	r30, Y+19	; 0x13
+    0d466: ldd	r31, Y+20	; 0x14
+    0d468: adiw	r30, 0x01	; 1
+    0d46a: std	Y+20, r31	; 0x14
+    0d46c: std	Y+19, r30	; 0x13
+    0d46e: sts	0x0144, r31	;  0x800144
+    0d472: sts	0x0143, r30	;  0x800143
+    0d476: sts	0x073C, r3	;  0x80073c
+    0d47a: sts	0x073B, r2	;  0x80073b
+    0d47e: movw	r4, r2
+    0d480: rjmp	.-64     	;  0xd442
+
+; opcode 0x02  remap  handler 0x0d482
+    0d482: ldd	r20, Y+19	; 0x13
+    0d484: ldd	r21, Y+20	; 0x14
+    0d486: subi	r20, 0xFD	; 253
+    0d488: sbci	r21, 0xFF	; 255
+    0d48a: ldd	r26, Y+19	; 0x13
+    0d48c: ldd	r27, Y+20	; 0x14
+    0d48e: adiw	r26, 0x02	; 2
+    0d490: ld	r24, X
+    0d492: sbiw	r26, 0x02	; 2
+    0d494: ldi	r25, 0x00	; 0
+    0d496: adiw	r26, 0x01	; 1
+    0d498: ld	r18, X
+    0d49a: cpi	r18, 0xFF	; 255
+    0d49c: breq	.+4      	;  0xd4a2
+    0d49e: ldi	r19, 0x00	; 0
+    0d4a0: rjmp	.+4      	;  0xd4a6
+    0d4a2: ldi	r18, 0x24	; 36
+    0d4a4: ldi	r19, 0x00	; 0
+    0d4a6: movw	r30, r24
+    0d4a8: add	r30, r30
+    0d4aa: adc	r31, r31
+    0d4ac: subi	r30, 0xC3	; 195
+    0d4ae: sbci	r31, 0xE8	; 232
+    0d4b0: add	r18, r18
+    0d4b2: adc	r19, r19
+    0d4b4: add	r18, r18
+    0d4b6: adc	r19, r19
+    0d4b8: subi	r18, 0x59	; 89
+    0d4ba: sbci	r19, 0xF9	; 249
+    0d4bc: std	Z+1, r19	; 0x01
+    0d4be: st	Z, r18
+    0d4c0: std	Y+20, r21	; 0x14
+    0d4c2: std	Y+19, r20	; 0x13
+    0d4c4: rjmp	.-132    	;  0xd442
+
+; opcode 0x03  alloc  handler 0x0d4c6
+    0d4c6: ldd	r30, Y+19	; 0x13
+    0d4c8: ldd	r31, Y+20	; 0x14
+    0d4ca: adiw	r30, 0x02	; 2
+    0d4cc: std	Y+2, r31	; 0x02
+    0d4ce: std	Y+1, r30	; 0x01
+    0d4d0: ldd	r26, Y+19	; 0x13
+    0d4d2: ldd	r27, Y+20	; 0x14
+    0d4d4: adiw	r26, 0x01	; 1
+    0d4d6: ld	r20, X
+    0d4d8: ldi	r21, 0x00	; 0
+    0d4da: add	r20, r20
+    0d4dc: adc	r21, r21
+    0d4de: ldi	r22, 0x00	; 0
+    0d4e0: ldi	r23, 0x00	; 0
+    0d4e2: movw	r24, r2
+    0d4e4: call	0x11492	;  0x11492
+    0d4e8: ldd	r30, Y+19	; 0x13
+    0d4ea: ldd	r31, Y+20	; 0x14
+    0d4ec: ldd	r24, Z+1	; 0x01
+    0d4ee: ldi	r25, 0x00	; 0
+    0d4f0: add	r24, r24
+    0d4f2: adc	r25, r25
+    0d4f4: add	r2, r24
+    0d4f6: adc	r3, r25
+    0d4f8: ldd	r18, Y+1	; 0x01
+    0d4fa: ldd	r19, Y+2	; 0x02
+    0d4fc: std	Y+20, r19	; 0x14
+    0d4fe: std	Y+19, r18	; 0x13
+    0d500: rjmp	.-192    	;  0xd442
+
+; opcode 0x04  load  handler 0x0d502
+    0d502: ldd	r26, Y+19	; 0x13
+    0d504: ldd	r27, Y+20	; 0x14
+    0d506: adiw	r26, 0x01	; 1
+    0d508: ld	r30, X+
+    0d50a: ld	r31, X
+    0d50c: sbiw	r26, 0x02	; 2
+    0d50e: add	r30, r30
+    0d510: adc	r31, r31
+    0d512: subi	r30, 0x59	; 89
+    0d514: sbci	r31, 0xFA	; 250
+    0d516: ld	r24, Z
+    0d518: ldd	r25, Z+1	; 0x01
+    0d51a: movw	r30, r2
+    0d51c: st	Z+, r24
+    0d51e: st	Z+, r25
+    0d520: movw	r2, r30
+    0d522: adiw	r26, 0x03	; 3
+    0d524: std	Y+20, r27	; 0x14
+    0d526: std	Y+19, r26	; 0x13
+    0d528: rjmp	.-232    	;  0xd442
+
+; opcode 0x05  push  handler 0x0d52a
+    0d52a: ldd	r26, Y+19	; 0x13
+    0d52c: ldd	r27, Y+20	; 0x14
+    0d52e: adiw	r26, 0x01	; 1
+    0d530: ld	r24, X+
+    0d532: ld	r25, X
+    0d534: sbiw	r26, 0x02	; 2
+    0d536: movw	r30, r2
+    0d538: st	Z+, r24
+    0d53a: st	Z+, r25
+    0d53c: movw	r2, r30
+    0d53e: adiw	r26, 0x03	; 3
+    0d540: std	Y+20, r27	; 0x14
+    0d542: std	Y+19, r26	; 0x13
+    0d544: rjmp	.-260    	;  0xd442
+
+; opcode 0x06  store  handler 0x0d546
+    0d546: movw	r30, r2
+    0d548: ldd	r26, Y+19	; 0x13
+    0d54a: ldd	r27, Y+20	; 0x14
+    0d54c: adiw	r26, 0x01	; 1
+    0d54e: ld	r18, X+
+    0d550: ld	r19, X
+    0d552: sbiw	r26, 0x02	; 2
+    0d554: ld	r25, -Z
+    0d556: ld	r24, -Z
+    0d558: movw	r26, r18
+    0d55a: add	r26, r26
+    0d55c: adc	r27, r27
+    0d55e: subi	r26, 0x59	; 89
+    0d560: sbci	r27, 0xFA	; 250
+    0d562: st	X+, r24
+    0d564: st	X, r25
+    0d566: movw	r2, r30
+    0d568: ldd	r30, Y+19	; 0x13
+    0d56a: ldd	r31, Y+20	; 0x14
+    0d56c: adiw	r30, 0x03	; 3
+    0d56e: std	Y+20, r31	; 0x14
+    0d570: std	Y+19, r30	; 0x13
+    0d572: rjmp	.-306    	;  0xd442
+
+; opcode 0x07  store_if_idle  handler 0x0d574
+    0d574: ldd	r22, Y+19	; 0x13
+    0d576: ldd	r23, Y+20	; 0x14
+    0d578: subi	r22, 0xFD	; 253
+    0d57a: sbci	r23, 0xFF	; 255
+    0d57c: movw	r20, r2
+    0d57e: subi	r20, 0x02	; 2
+    0d580: sbc	r21, r1
+    0d582: ldd	r26, Y+19	; 0x13
+    0d584: ldd	r27, Y+20	; 0x14
+    0d586: adiw	r26, 0x01	; 1
+    0d588: ld	r24, X+
+    0d58a: ld	r25, X
+    0d58c: sbiw	r26, 0x02	; 2
+    0d58e: movw	r30, r24
+    0d590: add	r30, r30
+    0d592: adc	r31, r31
+    0d594: subi	r30, 0x59	; 89
+    0d596: sbci	r31, 0xFA	; 250
+    0d598: ld	r18, Z
+    0d59a: ldd	r19, Z+1	; 0x01
+    0d59c: cp	r1, r18
+    0d59e: cpc	r1, r19
+    0d5a0: brge	.+4      	;  0xd5a6
+    0d5a2: jmp	0xeb10	;  0xeb10
+    0d5a6: movw	r30, r20
+    0d5a8: ld	r18, Z
+    0d5aa: ldd	r19, Z+1	; 0x01
+    0d5ac: movw	r30, r24
+    0d5ae: add	r30, r30
+    0d5b0: adc	r31, r31
+    0d5b2: subi	r30, 0x59	; 89
+    0d5b4: sbci	r31, 0xFA	; 250
+    0d5b6: std	Z+1, r19	; 0x01
+    0d5b8: st	Z, r18
+    0d5ba: movw	r2, r20
+    0d5bc: std	Y+20, r23	; 0x14
+    0d5be: std	Y+19, r22	; 0x13
+    0d5c0: rjmp	.-384    	;  0xd442
+
+; opcode 0x08  jmp  handler 0x0d5c2
+    0d5c2: ldd	r30, Y+19	; 0x13
+    0d5c4: ldd	r31, Y+20	; 0x14
+    0d5c6: ldd	r24, Z+1	; 0x01
+    0d5c8: ldd	r25, Z+2	; 0x02
+    0d5ca: movw	r18, r24
+    0d5cc: subi	r18, 0xC3	; 195
+    0d5ce: sbci	r19, 0xF8	; 248
+    0d5d0: std	Y+20, r19	; 0x14
+    0d5d2: std	Y+19, r18	; 0x13
+    0d5d4: rjmp	.-404    	;  0xd442
+
+; opcode 0x09  jz  handler 0x0d5d6
+    0d5d6: movw	r30, r2
+    0d5d8: ld	r25, -Z
+    0d5da: ld	r24, -Z
+    0d5dc: or	r24, r25
+    0d5de: breq	.+16     	;  0xd5f0
+    0d5e0: ldd	r20, Y+19	; 0x13
+    0d5e2: ldd	r21, Y+20	; 0x14
+    0d5e4: subi	r20, 0xFD	; 253
+    0d5e6: sbci	r21, 0xFF	; 255
+    0d5e8: std	Y+20, r21	; 0x14
+    0d5ea: std	Y+19, r20	; 0x13
+    0d5ec: movw	r2, r30
+    0d5ee: rjmp	.-430    	;  0xd442
+    0d5f0: ldd	r26, Y+19	; 0x13
+    0d5f2: ldd	r27, Y+20	; 0x14
+    0d5f4: adiw	r26, 0x01	; 1
+    0d5f6: ld	r24, X+
+    0d5f8: ld	r25, X
+    0d5fa: sbiw	r26, 0x02	; 2
+    0d5fc: movw	r18, r24
+    0d5fe: subi	r18, 0xC3	; 195
+    0d600: sbci	r19, 0xF8	; 248
+    0d602: std	Y+20, r19	; 0x14
+    0d604: std	Y+19, r18	; 0x13
+    0d606: movw	r2, r30
+    0d608: rjmp	.-456    	;  0xd442
+
+; opcode 0x0a  land  handler 0x0d60a
+    0d60a: ldd	r20, Y+19	; 0x13
+    0d60c: ldd	r21, Y+20	; 0x14
+    0d60e: subi	r20, 0xFF	; 255
+    0d610: sbci	r21, 0xFF	; 255
+    0d612: std	Y+20, r21	; 0x14
+    0d614: std	Y+19, r20	; 0x13
+    0d616: movw	r18, r2
+    0d618: subi	r18, 0x02	; 2
+    0d61a: sbc	r19, r1
+    0d61c: movw	r30, r2
+    0d61e: sbiw	r30, 0x04	; 4
+    0d620: ld	r24, Z
+    0d622: ldd	r25, Z+1	; 0x01
+    0d624: or	r24, r25
+    0d626: breq	.+24     	;  0xd640
+    0d628: mov	r21, r14
+    0d62a: mov	r20, r15
+    0d62c: movw	r30, r18
+    0d62e: ld	r24, Z
+    0d630: ldd	r25, Z+1	; 0x01
+    0d632: or	r24, r25
+    0d634: brne	.+4      	;  0xd63a
+    0d636: ldi	r21, 0x00	; 0
+    0d638: ldi	r20, 0x00	; 0
+    0d63a: mov	r25, r21
+    0d63c: mov	r24, r20
+    0d63e: rjmp	.+4      	;  0xd644
+    0d640: ldi	r25, 0x00	; 0
+    0d642: ldi	r24, 0x00	; 0
+    0d644: movw	r30, r2
+    0d646: sbiw	r30, 0x04	; 4
+    0d648: st	Z, r25
+    0d64a: std	Z+1, r24	; 0x01
+    0d64c: movw	r2, r18
+    0d64e: rjmp	.-526    	;  0xd442
+
+; opcode 0x0b  lor  handler 0x0d650
+    0d650: ldd	r22, Y+19	; 0x13
+    0d652: ldd	r23, Y+20	; 0x14
+    0d654: subi	r22, 0xFF	; 255
+    0d656: sbci	r23, 0xFF	; 255
+    0d658: std	Y+20, r23	; 0x14
+    0d65a: std	Y+19, r22	; 0x13
+    0d65c: movw	r18, r2
+    0d65e: subi	r18, 0x02	; 2
+    0d660: sbc	r19, r1
+    0d662: movw	r30, r2
+    0d664: sbiw	r30, 0x04	; 4
+    0d666: ld	r24, Z
+    0d668: ldd	r25, Z+1	; 0x01
+    0d66a: or	r24, r25
+    0d66c: brne	.+24     	;  0xd686
+    0d66e: mov	r21, r14
+    0d670: mov	r20, r15
+    0d672: movw	r30, r18
+    0d674: ld	r24, Z
+    0d676: ldd	r25, Z+1	; 0x01
+    0d678: or	r24, r25
+    0d67a: brne	.+4      	;  0xd680
+    0d67c: ldi	r21, 0x00	; 0
+    0d67e: ldi	r20, 0x00	; 0
+    0d680: mov	r25, r21
+    0d682: mov	r24, r20
+    0d684: rjmp	.+4      	;  0xd68a
+    0d686: mov	r25, r14
+    0d688: mov	r24, r15
+    0d68a: movw	r30, r2
+    0d68c: sbiw	r30, 0x04	; 4
+    0d68e: st	Z, r25
+    0d690: std	Z+1, r24	; 0x01
+    0d692: movw	r2, r18
+    0d694: rjmp	.-596    	;  0xd442
+
+; opcode 0x0c  eq  handler 0x0d696
+    0d696: ldd	r24, Y+19	; 0x13
+    0d698: ldd	r25, Y+20	; 0x14
+    0d69a: adiw	r24, 0x01	; 1
+    0d69c: std	Y+20, r25	; 0x14
+    0d69e: std	Y+19, r24	; 0x13
+    0d6a0: movw	r30, r2
+    0d6a2: movw	r26, r2
+    0d6a4: sbiw	r26, 0x04	; 4
+    0d6a6: mov	r21, r14
+    0d6a8: mov	r20, r15
+    0d6aa: ld	r18, X+
+    0d6ac: ld	r19, X
+    0d6ae: sbiw	r26, 0x01	; 1
+    0d6b0: ld	r25, -Z
+    0d6b2: ld	r24, -Z
+    0d6b4: cp	r18, r24
+    0d6b6: cpc	r19, r25
+    0d6b8: breq	.+4      	;  0xd6be
+    0d6ba: ldi	r21, 0x00	; 0
+    0d6bc: ldi	r20, 0x00	; 0
+    0d6be: st	X, r21
+    0d6c0: adiw	r26, 0x01	; 1
+    0d6c2: st	X, r20
+    0d6c4: movw	r2, r30
+    0d6c6: rjmp	.-646    	;  0xd442
+
+; opcode 0x0d  ne  handler 0x0d6c8
+    0d6c8: ldd	r26, Y+19	; 0x13
+    0d6ca: ldd	r27, Y+20	; 0x14
+    0d6cc: adiw	r26, 0x01	; 1
+    0d6ce: std	Y+20, r27	; 0x14
+    0d6d0: std	Y+19, r26	; 0x13
+    0d6d2: movw	r30, r2
+    0d6d4: movw	r26, r2
+    0d6d6: sbiw	r26, 0x04	; 4
+    0d6d8: mov	r21, r14
+    0d6da: mov	r20, r15
+    0d6dc: ld	r18, X+
+    0d6de: ld	r19, X
+    0d6e0: sbiw	r26, 0x01	; 1
+    0d6e2: ld	r25, -Z
+    0d6e4: ld	r24, -Z
+    0d6e6: cp	r18, r24
+    0d6e8: cpc	r19, r25
+    0d6ea: brne	.+4      	;  0xd6f0
+    0d6ec: ldi	r21, 0x00	; 0
+    0d6ee: ldi	r20, 0x00	; 0
+    0d6f0: st	X, r21
+    0d6f2: adiw	r26, 0x01	; 1
+    0d6f4: st	X, r20
+    0d6f6: movw	r2, r30
+    0d6f8: rjmp	.-696    	;  0xd442
+
+; opcode 0x0e  lt  handler 0x0d6fa
+    0d6fa: ldd	r30, Y+19	; 0x13
+    0d6fc: ldd	r31, Y+20	; 0x14
+    0d6fe: adiw	r30, 0x01	; 1
+    0d700: std	Y+20, r31	; 0x14
+    0d702: std	Y+19, r30	; 0x13
+    0d704: movw	r30, r2
+    0d706: movw	r26, r2
+    0d708: sbiw	r26, 0x04	; 4
+    0d70a: mov	r21, r14
+    0d70c: mov	r20, r15
+    0d70e: ld	r18, X+
+    0d710: ld	r19, X
+    0d712: sbiw	r26, 0x01	; 1
+    0d714: ld	r25, -Z
+    0d716: ld	r24, -Z
+    0d718: cp	r18, r24
+    0d71a: cpc	r19, r25
+    0d71c: brlt	.+4      	;  0xd722
+    0d71e: ldi	r21, 0x00	; 0
+    0d720: ldi	r20, 0x00	; 0
+    0d722: st	X, r21
+    0d724: adiw	r26, 0x01	; 1
+    0d726: st	X, r20
+    0d728: movw	r2, r30
+    0d72a: rjmp	.-746    	;  0xd442
+
+; opcode 0x0f  le  handler 0x0d72c
+    0d72c: ldd	r18, Y+19	; 0x13
+    0d72e: ldd	r19, Y+20	; 0x14
+    0d730: subi	r18, 0xFF	; 255
+    0d732: sbci	r19, 0xFF	; 255
+    0d734: std	Y+20, r19	; 0x14
+    0d736: std	Y+19, r18	; 0x13
+    0d738: movw	r30, r2
+    0d73a: movw	r26, r2
+    0d73c: sbiw	r26, 0x04	; 4
+    0d73e: mov	r21, r14
+    0d740: mov	r20, r15
+    0d742: ld	r18, X+
+    0d744: ld	r19, X
+    0d746: sbiw	r26, 0x01	; 1
+    0d748: ld	r25, -Z
+    0d74a: ld	r24, -Z
+    0d74c: cp	r24, r18
+    0d74e: cpc	r25, r19
+    0d750: brge	.+4      	;  0xd756
+    0d752: ldi	r21, 0x00	; 0
+    0d754: ldi	r20, 0x00	; 0
+    0d756: st	X, r21
+    0d758: adiw	r26, 0x01	; 1
+    0d75a: st	X, r20
+    0d75c: movw	r2, r30
+    0d75e: rjmp	.-798    	;  0xd442
+
+; opcode 0x10  gt  handler 0x0d760
+    0d760: ldd	r20, Y+19	; 0x13
+    0d762: ldd	r21, Y+20	; 0x14
+    0d764: subi	r20, 0xFF	; 255
+    0d766: sbci	r21, 0xFF	; 255
+    0d768: std	Y+20, r21	; 0x14
+    0d76a: std	Y+19, r20	; 0x13
+    0d76c: movw	r30, r2
+    0d76e: movw	r26, r2
+    0d770: sbiw	r26, 0x04	; 4
+    0d772: mov	r21, r14
+    0d774: mov	r20, r15
+    0d776: ld	r18, X+
+    0d778: ld	r19, X
+    0d77a: sbiw	r26, 0x01	; 1
+    0d77c: ld	r25, -Z
+    0d77e: ld	r24, -Z
+    0d780: cp	r24, r18
+    0d782: cpc	r25, r19
+    0d784: brlt	.+4      	;  0xd78a
+    0d786: ldi	r21, 0x00	; 0
+    0d788: ldi	r20, 0x00	; 0
+    0d78a: st	X, r21
+    0d78c: adiw	r26, 0x01	; 1
+    0d78e: st	X, r20
+    0d790: movw	r2, r30
+    0d792: rjmp	.-850    	;  0xd442
+
+; opcode 0x11  ge  handler 0x0d794
+    0d794: ldd	r22, Y+19	; 0x13
+    0d796: ldd	r23, Y+20	; 0x14
+    0d798: subi	r22, 0xFF	; 255
+    0d79a: sbci	r23, 0xFF	; 255
+    0d79c: std	Y+20, r23	; 0x14
+    0d79e: std	Y+19, r22	; 0x13
+    0d7a0: movw	r30, r2
+    0d7a2: movw	r26, r2
+    0d7a4: sbiw	r26, 0x04	; 4
+    0d7a6: mov	r21, r14
+    0d7a8: mov	r20, r15
+    0d7aa: ld	r18, X+
+    0d7ac: ld	r19, X
+    0d7ae: sbiw	r26, 0x01	; 1
+    0d7b0: ld	r25, -Z
+    0d7b2: ld	r24, -Z
+    0d7b4: cp	r18, r24
+    0d7b6: cpc	r19, r25
+    0d7b8: brge	.+4      	;  0xd7be
+    0d7ba: ldi	r21, 0x00	; 0
+    0d7bc: ldi	r20, 0x00	; 0
+    0d7be: st	X, r21
+    0d7c0: adiw	r26, 0x01	; 1
+    0d7c2: st	X, r20
+    0d7c4: movw	r2, r30
+    0d7c6: rjmp	.-902    	;  0xd442
+
+; opcode 0x12  add  handler 0x0d7c8
+    0d7c8: ldd	r24, Y+19	; 0x13
+    0d7ca: ldd	r25, Y+20	; 0x14
+    0d7cc: adiw	r24, 0x01	; 1
+    0d7ce: std	Y+20, r25	; 0x14
+    0d7d0: std	Y+19, r24	; 0x13
+    0d7d2: movw	r30, r2
+    0d7d4: movw	r26, r2
+    0d7d6: sbiw	r26, 0x04	; 4
+    0d7d8: ld	r18, X+
+    0d7da: ld	r19, X
+    0d7dc: sbiw	r26, 0x01	; 1
+    0d7de: ld	r25, -Z
+    0d7e0: ld	r24, -Z
+    0d7e2: add	r24, r18
+    0d7e4: adc	r25, r19
+    0d7e6: st	X+, r24
+    0d7e8: st	X, r25
+    0d7ea: movw	r2, r30
+    0d7ec: rjmp	.-940    	;  0xd442
+
+; opcode 0x13  sub  handler 0x0d7ee
+    0d7ee: ldd	r26, Y+19	; 0x13
+    0d7f0: ldd	r27, Y+20	; 0x14
+    0d7f2: adiw	r26, 0x01	; 1
+    0d7f4: std	Y+20, r27	; 0x14
+    0d7f6: std	Y+19, r26	; 0x13
+    0d7f8: movw	r30, r2
+    0d7fa: movw	r26, r2
+    0d7fc: sbiw	r26, 0x04	; 4
+    0d7fe: ld	r18, X+
+    0d800: ld	r19, X
+    0d802: sbiw	r26, 0x01	; 1
+    0d804: ld	r25, -Z
+    0d806: ld	r24, -Z
+    0d808: sub	r18, r24
+    0d80a: sbc	r19, r25
+    0d80c: st	X+, r18
+    0d80e: st	X, r19
+    0d810: movw	r2, r30
+    0d812: rjmp	.-978    	;  0xd442
+
+; opcode 0x14  mul  handler 0x0d814
+    0d814: ldd	r30, Y+19	; 0x13
+    0d816: ldd	r31, Y+20	; 0x14
+    0d818: adiw	r30, 0x01	; 1
+    0d81a: std	Y+20, r31	; 0x14
+    0d81c: std	Y+19, r30	; 0x13
+    0d81e: movw	r30, r2
+    0d820: movw	r26, r2
+    0d822: sbiw	r26, 0x04	; 4
+    0d824: ld	r20, X+
+    0d826: ld	r21, X
+    0d828: sbiw	r26, 0x01	; 1
+    0d82a: ld	r19, -Z
+    0d82c: ld	r18, -Z
+    0d82e: mul	r20, r18
+    0d830: movw	r24, r0
+    0d832: mul	r20, r19
+    0d834: add	r25, r0
+    0d836: mul	r21, r18
+    0d838: add	r25, r0
+    0d83a: eor	r1, r1
+    0d83c: st	X+, r24
+    0d83e: st	X, r25
+    0d840: movw	r2, r30
+    0d842: rjmp	.-1026   	;  0xd442
+
+; opcode 0x15  div  handler 0x0d844
+    0d844: ldd	r18, Y+19	; 0x13
+    0d846: ldd	r19, Y+20	; 0x14
+    0d848: subi	r18, 0xFF	; 255
+    0d84a: sbci	r19, 0xFF	; 255
+    0d84c: std	Y+20, r19	; 0x14
+    0d84e: std	Y+19, r18	; 0x13
+    0d850: movw	r30, r2
+    0d852: ldi	r19, 0x04	; 4
+    0d854: sub	r2, r19
+    0d856: sbc	r3, r1
+    0d858: movw	r26, r2
+    0d85a: ld	r24, X+
+    0d85c: ld	r25, X
+    0d85e: ld	r23, -Z
+    0d860: ld	r22, -Z
+    0d862: call	0x10d8e	;  0x10d8e
+    0d866: movw	r26, r2
+    0d868: st	X+, r22
+    0d86a: st	X, r23
+    0d86c: movw	r2, r30
+    0d86e: rjmp	.-1070   	;  0xd442
+
+; opcode 0x16  lnot  handler 0x0d870
+    0d870: ldd	r30, Y+19	; 0x13
+    0d872: ldd	r31, Y+20	; 0x14
+    0d874: adiw	r30, 0x01	; 1
+    0d876: std	Y+20, r31	; 0x14
+    0d878: std	Y+19, r30	; 0x13
+    0d87a: movw	r30, r2
+    0d87c: mov	r19, r14
+    0d87e: mov	r18, r15
+    0d880: ld	r25, -Z
+    0d882: ld	r24, -Z
+    0d884: or	r24, r25
+    0d886: breq	.+4      	;  0xd88c
+    0d888: ldi	r19, 0x00	; 0
+    0d88a: ldi	r18, 0x00	; 0
+    0d88c: st	Z, r19
+    0d88e: std	Z+1, r18	; 0x01
+    0d890: rjmp	.-1104   	;  0xd442
+
+; opcode 0x17  get_rtime  handler 0x0d892
+    0d892: ldd	r18, Y+19	; 0x13
+    0d894: ldd	r19, Y+20	; 0x14
+    0d896: subi	r18, 0xFF	; 255
+    0d898: sbci	r19, 0xFF	; 255
+    0d89a: std	Y+20, r19	; 0x14
+    0d89c: std	Y+19, r18	; 0x13
+    0d89e: movw	r24, r10
+    0d8a0: movw	r22, r8
+    0d8a2: call	0x10fee	;  0x10fee
+    0d8a6: ldi	r18, 0x66	; 102
+    0d8a8: ldi	r19, 0x66	; 102
+    0d8aa: ldi	r20, 0x78	; 120
+    0d8ac: ldi	r21, 0x41	; 65
+    0d8ae: call	0x10ebc	;  0x10ebc
+    0d8b2: call	0x10f8c	;  0x10f8c
+    0d8b6: movw	r26, r2
+    0d8b8: st	X+, r22
+    0d8ba: st	X+, r23
+    0d8bc: movw	r2, r26
+    0d8be: rjmp	.-1150   	;  0xd442
+
+; opcode 0x18  set_val  handler 0x0d8c0
+    0d8c0: ldd	r30, Y+19	; 0x13
+    0d8c2: ldd	r31, Y+20	; 0x14
+    0d8c4: adiw	r30, 0x01	; 1
+    0d8c6: std	Y+20, r31	; 0x14
+    0d8c8: std	Y+19, r30	; 0x13
+    0d8ca: movw	r30, r2
+    0d8cc: sbiw	r30, 0x04	; 4
+    0d8ce: ld	r26, Z
+    0d8d0: ldd	r27, Z+1	; 0x01
+    0d8d2: add	r26, r26
+    0d8d4: adc	r27, r27
+    0d8d6: add	r26, r26
+    0d8d8: adc	r27, r27
+    0d8da: movw	r18, r26
+    0d8dc: subi	r18, 0x59	; 89
+    0d8de: sbci	r19, 0xF9	; 249
+    0d8e0: ldi	r20, 0x02	; 2
+    0d8e2: sub	r2, r20
+    0d8e4: sbc	r3, r1
+    0d8e6: movw	r26, r2
+    0d8e8: ld	r24, X
+    0d8ea: movw	r26, r18
+    0d8ec: st	X, r24
+    0d8ee: movw	r2, r30
+    0d8f0: rjmp	.-1200   	;  0xd442
+
+; opcode 0x19  get_val  handler 0x0d8f2
+    0d8f2: ldd	r30, Y+19	; 0x13
+    0d8f4: ldd	r31, Y+20	; 0x14
+    0d8f6: adiw	r30, 0x01	; 1
+    0d8f8: std	Y+20, r31	; 0x14
+    0d8fa: std	Y+19, r30	; 0x13
+    0d8fc: movw	r30, r2
+    0d8fe: ld	r27, -Z
+    0d900: ld	r26, -Z
+    0d902: add	r26, r26
+    0d904: adc	r27, r27
+    0d906: add	r26, r26
+    0d908: adc	r27, r27
+    0d90a: subi	r26, 0x59	; 89
+    0d90c: sbci	r27, 0xF9	; 249
+    0d90e: ld	r24, X
+    0d910: eor	r25, r25
+    0d912: sbrc	r24, 7
+    0d914: com	r25
+    0d916: std	Z+1, r25	; 0x01
+    0d918: st	Z, r24
+    0d91a: rjmp	.-1242   	;  0xd442
+
+; opcode 0x1a  get_lval  handler 0x0d91c
+    0d91c: ldd	r18, Y+19	; 0x13
+    0d91e: ldd	r19, Y+20	; 0x14
+    0d920: subi	r18, 0xFF	; 255
+    0d922: sbci	r19, 0xFF	; 255
+    0d924: std	Y+20, r19	; 0x14
+    0d926: std	Y+19, r18	; 0x13
+    0d928: movw	r30, r2
+    0d92a: ld	r27, -Z
+    0d92c: ld	r26, -Z
+    0d92e: add	r26, r26
+    0d930: adc	r27, r27
+    0d932: add	r26, r26
+    0d934: adc	r27, r27
+    0d936: subi	r26, 0x59	; 89
+    0d938: sbci	r27, 0xF9	; 249
+    0d93a: adiw	r26, 0x01	; 1
+    0d93c: ld	r24, X
+    0d93e: eor	r25, r25
+    0d940: sbrc	r24, 7
+    0d942: com	r25
+    0d944: std	Z+1, r25	; 0x01
+    0d946: st	Z, r24
+    0d948: rjmp	.-1288   	;  0xd442
+
+; opcode 0x1b  get_ptime  handler 0x0d94a
+    0d94a: ldd	r20, Y+19	; 0x13
+    0d94c: ldd	r21, Y+20	; 0x14
+    0d94e: subi	r20, 0xFF	; 255
+    0d950: sbci	r21, 0xFF	; 255
+    0d952: std	Y+20, r21	; 0x14
+    0d954: std	Y+19, r20	; 0x13
+    0d956: movw	r26, r2
+    0d958: ld	r31, -X
+    0d95a: ld	r30, -X
+    0d95c: std	Y+2, r27	; 0x02
+    0d95e: std	Y+1, r26	; 0x01
+    0d960: add	r30, r30
+    0d962: adc	r31, r31
+    0d964: add	r30, r30
+    0d966: adc	r31, r31
+    0d968: subi	r30, 0x59	; 89
+    0d96a: sbci	r31, 0xF9	; 249
+    0d96c: ldd	r22, Z+2	; 0x02
+    0d96e: ldd	r23, Z+3	; 0x03
+    0d970: movw	r24, r12
+    0d972: call	0xce64	;  0xce64
+    0d976: movw	r22, r24
+    0d978: ldi	r24, 0x00	; 0
+    0d97a: ldi	r25, 0x00	; 0
+    0d97c: call	0x10fee	;  0x10fee
+    0d980: ldi	r18, 0x66	; 102
+    0d982: ldi	r19, 0x66	; 102
+    0d984: ldi	r20, 0x78	; 120
+    0d986: ldi	r21, 0x41	; 65
+    0d988: call	0x10ebc	;  0x10ebc
+    0d98c: call	0x10f8c	;  0x10f8c
+    0d990: ldd	r30, Y+1	; 0x01
+    0d992: ldd	r31, Y+2	; 0x02
+    0d994: std	Z+1, r23	; 0x01
+    0d996: st	Z, r22
+    0d998: rjmp	.-1368   	;  0xd442
+
+; opcode 0x1c  event_press  handler 0x0d99a
+    0d99a: ldd	r18, Y+19	; 0x13
+    0d99c: ldd	r19, Y+20	; 0x14
+    0d99e: subi	r18, 0xFF	; 255
+    0d9a0: sbci	r19, 0xFF	; 255
+    0d9a2: std	Y+20, r19	; 0x14
+    0d9a4: std	Y+19, r18	; 0x13
+    0d9a6: movw	r30, r2
+    0d9a8: sbiw	r30, 0x02	; 2
+    0d9aa: ld	r24, Z
+    0d9ac: ldd	r25, Z+1	; 0x01
+    0d9ae: movw	r30, r24
+    0d9b0: add	r30, r30
+    0d9b2: adc	r31, r31
+    0d9b4: add	r30, r30
+    0d9b6: adc	r31, r31
+    0d9b8: subi	r30, 0x59	; 89
+    0d9ba: sbci	r31, 0xF9	; 249
+    0d9bc: ldd	r18, Z+1	; 0x01
+    0d9be: cpse	r18, r1
+    0d9c0: rjmp	.+30     	;  0xd9e0
+    0d9c2: movw	r30, r24
+    0d9c4: add	r30, r30
+    0d9c6: adc	r31, r31
+    0d9c8: add	r30, r30
+    0d9ca: adc	r31, r31
+    0d9cc: subi	r30, 0x59	; 89
+    0d9ce: sbci	r31, 0xF9	; 249
+    0d9d0: ld	r24, Z
+    0d9d2: and	r24, r24
+    0d9d4: breq	.+10     	;  0xd9e0
+    0d9d6: movw	r30, r2
+    0d9d8: sbiw	r30, 0x02	; 2
+    0d9da: std	Z+1, r15	; 0x01
+    0d9dc: st	Z, r14
+    0d9de: rjmp	.-1438   	;  0xd442
+    0d9e0: movw	r30, r2
+    0d9e2: sbiw	r30, 0x02	; 2
+    0d9e4: std	Z+1, r1	; 0x01
+    0d9e6: st	Z, r1
+    0d9e8: rjmp	.-1448   	;  0xd442
+
+; opcode 0x1d  event_release  handler 0x0d9ea
+    0d9ea: ldd	r20, Y+19	; 0x13
+    0d9ec: ldd	r21, Y+20	; 0x14
+    0d9ee: subi	r20, 0xFF	; 255
+    0d9f0: sbci	r21, 0xFF	; 255
+    0d9f2: std	Y+20, r21	; 0x14
+    0d9f4: std	Y+19, r20	; 0x13
+    0d9f6: movw	r30, r2
+    0d9f8: sbiw	r30, 0x02	; 2
+    0d9fa: ld	r24, Z
+    0d9fc: ldd	r25, Z+1	; 0x01
+    0d9fe: movw	r30, r24
+    0da00: add	r30, r30
+    0da02: adc	r31, r31
+    0da04: add	r30, r30
+    0da06: adc	r31, r31
+    0da08: subi	r30, 0x59	; 89
+    0da0a: sbci	r31, 0xF9	; 249
+    0da0c: ldd	r18, Z+1	; 0x01
+    0da0e: and	r18, r18
+    0da10: breq	.+30     	;  0xda30
+    0da12: movw	r30, r24
+    0da14: add	r30, r30
+    0da16: adc	r31, r31
+    0da18: add	r30, r30
+    0da1a: adc	r31, r31
+    0da1c: subi	r30, 0x59	; 89
+    0da1e: sbci	r31, 0xF9	; 249
+    0da20: ld	r24, Z
+    0da22: cpse	r24, r1
+    0da24: rjmp	.+10     	;  0xda30
+    0da26: movw	r30, r2
+    0da28: sbiw	r30, 0x02	; 2
+    0da2a: std	Z+1, r15	; 0x01
+    0da2c: st	Z, r14
+    0da2e: rjmp	.-1518   	;  0xd442
+    0da30: movw	r30, r2
+    0da32: sbiw	r30, 0x02	; 2
+    0da34: std	Z+1, r1	; 0x01
+    0da36: st	Z, r1
+    0da38: rjmp	.-1528   	;  0xd442
+
+; opcode 0x1e  turn_off  handler 0x0da3a
+    0da3a: ldd	r22, Y+19	; 0x13
+    0da3c: ldd	r23, Y+20	; 0x14
+    0da3e: subi	r22, 0xFF	; 255
+    0da40: sbci	r23, 0xFF	; 255
+    0da42: std	Y+20, r23	; 0x14
+    0da44: std	Y+19, r22	; 0x13
+    0da46: lds	r30, 0x0145	;  0x800145
+    0da4a: lds	r31, 0x0146	;  0x800146
+    0da4e: ldi	r24, 0x01	; 1
+    0da50: st	Z, r24
+    0da52: rjmp	.-1554   	;  0xd442
+
+; opcode 0x1f  swap  handler 0x0da54
+    0da54: ldd	r24, Y+19	; 0x13
+    0da56: ldd	r25, Y+20	; 0x14
+    0da58: adiw	r24, 0x01	; 1
+    0da5a: std	Y+20, r25	; 0x14
+    0da5c: std	Y+19, r24	; 0x13
+    0da5e: movw	r20, r2
+    0da60: subi	r20, 0x04	; 4
+    0da62: sbc	r21, r1
+    0da64: movw	r26, r20
+    0da66: ld	r30, X+
+    0da68: ld	r31, X
+    0da6a: add	r30, r30
+    0da6c: adc	r31, r31
+    0da6e: add	r30, r30
+    0da70: adc	r31, r31
+    0da72: subi	r30, 0x59	; 89
+    0da74: sbci	r31, 0xF9	; 249
+    0da76: ld	r19, Z
+    0da78: ldd	r18, Z+1	; 0x01
+    0da7a: ldd	r22, Z+2	; 0x02
+    0da7c: ldd	r23, Z+3	; 0x03
+    0da7e: std	Y+2, r23	; 0x02
+    0da80: std	Y+1, r22	; 0x01
+    0da82: movw	r26, r2
+    0da84: ld	r25, -X
+    0da86: ld	r24, -X
+    0da88: movw	r2, r26
+    0da8a: add	r24, r24
+    0da8c: adc	r25, r25
+    0da8e: add	r24, r24
+    0da90: adc	r25, r25
+    0da92: subi	r24, 0x59	; 89
+    0da94: sbci	r25, 0xF9	; 249
+    0da96: movw	r26, r24
+    0da98: ld	r22, X+
+    0da9a: ld	r23, X+
+    0da9c: ld	r24, X+
+    0da9e: ld	r25, X
+    0daa0: st	Z, r22
+    0daa2: std	Z+1, r23	; 0x01
+    0daa4: std	Z+2, r24	; 0x02
+    0daa6: std	Z+3, r25	; 0x03
+    0daa8: movw	r26, r2
+    0daaa: ld	r30, X+
+    0daac: ld	r31, X
+    0daae: add	r30, r30
+    0dab0: adc	r31, r31
+    0dab2: add	r30, r30
+    0dab4: adc	r31, r31
+    0dab6: subi	r30, 0x59	; 89
+    0dab8: sbci	r31, 0xF9	; 249
+    0daba: st	Z, r19
+    0dabc: std	Z+1, r18	; 0x01
+    0dabe: ldd	r18, Y+1	; 0x01
+    0dac0: ldd	r19, Y+2	; 0x02
+    0dac2: std	Z+3, r19	; 0x03
+    0dac4: std	Z+2, r18	; 0x02
+    0dac6: movw	r2, r20
+    0dac8: rjmp	.-1672   	;  0xd442
+
+; opcode 0x20  block  handler 0x0daca
+    0daca: ldd	r20, Y+19	; 0x13
+    0dacc: ldd	r21, Y+20	; 0x14
+    0dace: subi	r20, 0xFF	; 255
+    0dad0: sbci	r21, 0xFF	; 255
+    0dad2: std	Y+20, r21	; 0x14
+    0dad4: std	Y+19, r20	; 0x13
+    0dad6: movw	r22, r2
+    0dad8: subi	r22, 0x04	; 4
+    0dada: sbc	r23, r1
+    0dadc: std	Y+2, r23	; 0x02
+    0dade: std	Y+1, r22	; 0x01
+    0dae0: movw	r26, r22
+    0dae2: ld	r30, X+
+    0dae4: ld	r31, X
+    0dae6: add	r30, r30
+    0dae8: adc	r31, r31
+    0daea: add	r30, r30
+    0daec: adc	r31, r31
+    0daee: subi	r30, 0x59	; 89
+    0daf0: sbci	r31, 0xF9	; 249
+    0daf2: ldd	r22, Z+2	; 0x02
+    0daf4: ldd	r23, Z+3	; 0x03
+    0daf6: movw	r24, r12
+    0daf8: call	0xce64	;  0xce64
+    0dafc: movw	r22, r24
+    0dafe: ldi	r24, 0x00	; 0
+    0db00: ldi	r25, 0x00	; 0
+    0db02: call	0x10fee	;  0x10fee
+    0db06: ldi	r18, 0x66	; 102
+    0db08: ldi	r19, 0x66	; 102
+    0db0a: ldi	r20, 0x78	; 120
+    0db0c: ldi	r21, 0x41	; 65
+    0db0e: call	0x10ebc	;  0x10ebc
+    0db12: std	Y+3, r22	; 0x03
+    0db14: std	Y+4, r23	; 0x04
+    0db16: std	Y+5, r24	; 0x05
+    0db18: std	Y+6, r25	; 0x06
+    0db1a: movw	r30, r2
+    0db1c: sbiw	r30, 0x02	; 2
+    0db1e: ld	r22, Z
+    0db20: ldd	r23, Z+1	; 0x01
+    0db22: eor	r24, r24
+    0db24: sbrc	r23, 7
+    0db26: com	r24
+    0db28: mov	r25, r24
+    0db2a: call	0x10ff2	;  0x10ff2
+    0db2e: movw	r18, r22
+    0db30: movw	r20, r24
+    0db32: ldd	r22, Y+3	; 0x03
+    0db34: ldd	r23, Y+4	; 0x04
+    0db36: ldd	r24, Y+5	; 0x05
+    0db38: ldd	r25, Y+6	; 0x06
+    0db3a: call	0x10eb4	;  0x10eb4
+    0db3e: and	r24, r24
+    0db40: brlt	.+2      	;  0xdb44
+    0db42: rjmp	.+4054   	;  0xeb1a
+    0db44: movw	r30, r2
+    0db46: sbiw	r30, 0x04	; 4
+    0db48: ld	r0, Z+
+    0db4a: ld	r31, Z
+    0db4c: mov	r30, r0
+    0db4e: add	r30, r30
+    0db50: adc	r31, r31
+    0db52: add	r30, r30
+    0db54: adc	r31, r31
+    0db56: subi	r30, 0x59	; 89
+    0db58: sbci	r31, 0xF9	; 249
+    0db5a: st	Z, r1
+    0db5c: ldd	r2, Y+1	; 0x01
+    0db5e: ldd	r3, Y+2	; 0x02
+    0db60: rjmp	.-1824   	;  0xd442
+
+; opcode 0x21  sensitivity  handler 0x0db62
+    0db62: ldd	r30, Y+19	; 0x13
+    0db64: ldd	r31, Y+20	; 0x14
+    0db66: adiw	r30, 0x01	; 1
+    0db68: std	Y+20, r31	; 0x14
+    0db6a: std	Y+19, r30	; 0x13
+    0db6c: movw	r18, r2
+    0db6e: subi	r18, 0x06	; 6
+    0db70: sbc	r19, r1
+    0db72: std	Y+2, r19	; 0x02
+    0db74: std	Y+1, r18	; 0x01
+    0db76: movw	r30, r18
+    0db78: ld	r0, Z+
+    0db7a: ld	r31, Z
+    0db7c: mov	r30, r0
+    0db7e: std	Y+4, r31	; 0x04
+    0db80: std	Y+3, r30	; 0x03
+    0db82: add	r30, r30
+    0db84: adc	r31, r31
+    0db86: add	r30, r30
+    0db88: adc	r31, r31
+    0db8a: subi	r30, 0x59	; 89
+    0db8c: sbci	r31, 0xF9	; 249
+    0db8e: ld	r22, Z
+    0db90: and	r22, r22
+    0db92: brne	.+2      	;  0xdb96
+    0db94: rjmp	.+3980   	;  0xeb22
+    0db96: eor	r23, r23
+    0db98: sbrc	r22, 7
+    0db9a: com	r23
+    0db9c: movw	r30, r2
+    0db9e: sbiw	r30, 0x04	; 4
+    0dba0: ld	r20, Z
+    0dba2: ldd	r21, Z+1	; 0x01
+    0dba4: cp	r20, r1
+    0dba6: cpc	r21, r1
+    0dba8: brne	.+2      	;  0xdbac
+    0dbaa: rjmp	.+142    	;  0xdc3a
+    0dbac: cp	r1, r22
+    0dbae: cpc	r1, r23
+    0dbb0: brge	.+64     	;  0xdbf2
+    0dbb2: cp	r20, r22
+    0dbb4: cpc	r21, r23
+    0dbb6: brlt	.+20     	;  0xdbcc
+    0dbb8: ldi	r18, 0x32	; 50
+    0dbba: mul	r18, r22
+    0dbbc: movw	r24, r0
+    0dbbe: mul	r18, r23
+    0dbc0: add	r25, r0
+    0dbc2: eor	r1, r1
+    0dbc4: movw	r22, r20
+    0dbc6: call	0x10d8e	;  0x10d8e
+    0dbca: rjmp	.+110    	;  0xdc3a
+    0dbcc: movw	r24, r22
+    0dbce: sub	r24, r20
+    0dbd0: sbc	r25, r21
+    0dbd2: ldi	r22, 0x32	; 50
+    0dbd4: mul	r22, r24
+    0dbd6: movw	r18, r0
+    0dbd8: mul	r22, r25
+    0dbda: add	r19, r0
+    0dbdc: eor	r1, r1
+    0dbde: ldi	r22, 0x64	; 100
+    0dbe0: ldi	r23, 0x00	; 0
+    0dbe2: sub	r22, r20
+    0dbe4: sbc	r23, r21
+    0dbe6: movw	r24, r18
+    0dbe8: call	0x10d8e	;  0x10d8e
+    0dbec: subi	r22, 0xCE	; 206
+    0dbee: sbci	r23, 0xFF	; 255
+    0dbf0: rjmp	.+72     	;  0xdc3a
+    0dbf2: eor	r18, r18
+    0dbf4: eor	r19, r19
+    0dbf6: sub	r18, r22
+    0dbf8: sbc	r19, r23
+    0dbfa: cp	r20, r18
+    0dbfc: cpc	r21, r19
+    0dbfe: brlt	.+20     	;  0xdc14
+    0dc00: ldi	r22, 0x32	; 50
+    0dc02: mul	r22, r18
+    0dc04: movw	r24, r0
+    0dc06: mul	r22, r19
+    0dc08: add	r25, r0
+    0dc0a: eor	r1, r1
+    0dc0c: movw	r22, r20
+    0dc0e: call	0x10d8e	;  0x10d8e
+    0dc12: rjmp	.+32     	;  0xdc34
+    0dc14: sub	r18, r20
+    0dc16: sbc	r19, r21
+    0dc18: ldi	r22, 0x32	; 50
+    0dc1a: mul	r22, r18
+    0dc1c: movw	r24, r0
+    0dc1e: mul	r22, r19
+    0dc20: add	r25, r0
+    0dc22: eor	r1, r1
+    0dc24: ldi	r22, 0x64	; 100
+    0dc26: ldi	r23, 0x00	; 0
+    0dc28: sub	r22, r20
+    0dc2a: sbc	r23, r21
+    0dc2c: call	0x10d8e	;  0x10d8e
+    0dc30: subi	r22, 0xCE	; 206
+    0dc32: sbci	r23, 0xFF	; 255
+    0dc34: neg	r23
+    0dc36: neg	r22
+    0dc38: sbc	r23, r1
+    0dc3a: movw	r30, r2
+    0dc3c: sbiw	r30, 0x02	; 2
+    0dc3e: ld	r18, Z
+    0dc40: ldd	r19, Z+1	; 0x01
+    0dc42: cp	r18, r1
+    0dc44: cpc	r19, r1
+    0dc46: breq	.+22     	;  0xdc5e
+    0dc48: mul	r22, r18
+    0dc4a: movw	r24, r0
+    0dc4c: mul	r22, r19
+    0dc4e: add	r25, r0
+    0dc50: mul	r23, r18
+    0dc52: add	r25, r0
+    0dc54: eor	r1, r1
+    0dc56: ldi	r22, 0x64	; 100
+    0dc58: ldi	r23, 0x00	; 0
+    0dc5a: call	0x10d8e	;  0x10d8e
+    0dc5e: movw	r18, r22
+    0dc60: cpi	r22, 0x9C	; 156
+    0dc62: ldi	r31, 0xFF	; 255
+    0dc64: cpc	r23, r31
+    0dc66: brge	.+4      	;  0xdc6c
+    0dc68: ldi	r18, 0x9C	; 156
+    0dc6a: ldi	r19, 0xFF	; 255
+    0dc6c: ldd	r24, Y+3	; 0x03
+    0dc6e: ldd	r25, Y+4	; 0x04
+    0dc70: add	r24, r24
+    0dc72: adc	r25, r25
+    0dc74: add	r24, r24
+    0dc76: adc	r25, r25
+    0dc78: movw	r30, r24
+    0dc7a: subi	r30, 0x59	; 89
+    0dc7c: sbci	r31, 0xF9	; 249
+    0dc7e: cpi	r18, 0x65	; 101
+    0dc80: cpc	r19, r1
+    0dc82: brlt	.+4      	;  0xdc88
+    0dc84: ldi	r18, 0x64	; 100
+    0dc86: ldi	r19, 0x00	; 0
+    0dc88: st	Z, r18
+    0dc8a: ldd	r2, Y+1	; 0x01
+    0dc8c: ldd	r3, Y+2	; 0x02
+    0dc8e: rjmp	.-2126   	;  0xd442
+
+; opcode 0x22  set_led  handler 0x0dc90
+    0dc90: ldd	r18, Y+19	; 0x13
+    0dc92: ldd	r19, Y+20	; 0x14
+    0dc94: subi	r18, 0xFF	; 255
+    0dc96: sbci	r19, 0xFF	; 255
+    0dc98: std	Y+20, r19	; 0x14
+    0dc9a: std	Y+19, r18	; 0x13
+    0dc9c: movw	r20, r2
+    0dc9e: subi	r20, 0x04	; 4
+    0dca0: sbc	r21, r1
+    0dca2: std	Y+2, r21	; 0x02
+    0dca4: std	Y+1, r20	; 0x01
+    0dca6: lds	r24, 0x0145	;  0x800145
+    0dcaa: lds	r25, 0x0146	;  0x800146
+    0dcae: movw	r26, r20
+    0dcb0: ld	r30, X+
+    0dcb2: ld	r31, X
+    0dcb4: sbiw	r26, 0x01	; 1
+    0dcb6: add	r30, r24
+    0dcb8: adc	r31, r25
+    0dcba: adiw	r26, 0x02	; 2
+    0dcbc: ld	r18, X
+    0dcbe: std	Z+6, r18	; 0x06
+    0dcc0: ldi	r18, 0x01	; 1
+    0dcc2: movw	r30, r24
+    0dcc4: std	Z+10, r18	; 0x0a
+    0dcc6: std	Z+5, r18	; 0x05
+    0dcc8: call	0x1b24	;  0x1b24
+    0dccc: ldd	r2, Y+1	; 0x01
+    0dcce: ldd	r3, Y+2	; 0x02
+    0dcd0: rjmp	.-2192   	;  0xd442
+
+; opcode 0x23  get_led  handler 0x0dcd2
+    0dcd2: ldd	r18, Y+19	; 0x13
+    0dcd4: ldd	r19, Y+20	; 0x14
+    0dcd6: subi	r18, 0xFF	; 255
+    0dcd8: sbci	r19, 0xFF	; 255
+    0dcda: std	Y+20, r19	; 0x14
+    0dcdc: std	Y+19, r18	; 0x13
+    0dcde: movw	r30, r2
+    0dce0: lds	r18, 0x0145	;  0x800145
+    0dce4: lds	r19, 0x0146	;  0x800146
+    0dce8: ld	r25, -Z
+    0dcea: ld	r24, -Z
+    0dcec: movw	r26, r18
+    0dcee: add	r26, r24
+    0dcf0: adc	r27, r25
+    0dcf2: adiw	r26, 0x06	; 6
+    0dcf4: ld	r24, X
+    0dcf6: ldi	r25, 0x00	; 0
+    0dcf8: std	Z+1, r25	; 0x01
+    0dcfa: st	Z, r24
+    0dcfc: rjmp	.-2236   	;  0xd442
+
+; opcode 0x24  set_rumble  handler 0x0dcfe
+    0dcfe: ldd	r20, Y+19	; 0x13
+    0dd00: ldd	r21, Y+20	; 0x14
+    0dd02: subi	r20, 0xFF	; 255
+    0dd04: sbci	r21, 0xFF	; 255
+    0dd06: std	Y+20, r21	; 0x14
+    0dd08: std	Y+19, r20	; 0x13
+    0dd0a: movw	r22, r2
+    0dd0c: subi	r22, 0x04	; 4
+    0dd0e: sbc	r23, r1
+    0dd10: std	Y+2, r23	; 0x02
+    0dd12: std	Y+1, r22	; 0x01
+    0dd14: movw	r26, r22
+    0dd16: ld	r24, X+
+    0dd18: ld	r25, X
+    0dd1a: lds	r30, 0x0145	;  0x800145
+    0dd1e: lds	r31, 0x0146	;  0x800146
+    0dd22: std	Y+4, r31	; 0x04
+    0dd24: std	Y+3, r30	; 0x03
+    0dd26: add	r30, r24
+    0dd28: adc	r31, r25
+    0dd2a: std	Y+10, r31	; 0x0a
+    0dd2c: std	Y+9, r30	; 0x09
+    0dd2e: movw	r30, r2
+    0dd30: sbiw	r30, 0x02	; 2
+    0dd32: ld	r22, Z
+    0dd34: ldd	r23, Z+1	; 0x01
+    0dd36: eor	r24, r24
+    0dd38: sbrc	r23, 7
+    0dd3a: com	r24
+    0dd3c: mov	r25, r24
+    0dd3e: call	0x10ff2	;  0x10ff2
+    0dd42: ldi	r18, 0x33	; 51
+    0dd44: ldi	r19, 0x33	; 51
+    0dd46: ldi	r20, 0x23	; 35
+    0dd48: ldi	r21, 0x40	; 64
+    0dd4a: call	0x1115a	;  0x1115a
+    0dd4e: call	0x10f96	;  0x10f96
+    0dd52: ldd	r26, Y+9	; 0x09
+    0dd54: ldd	r27, Y+10	; 0x0a
+    0dd56: adiw	r26, 0x0c	; 12
+    0dd58: st	X, r22
+    0dd5a: ldi	r24, 0x01	; 1
+    0dd5c: ldd	r30, Y+3	; 0x03
+    0dd5e: ldd	r31, Y+4	; 0x04
+    0dd60: std	Z+16, r24	; 0x10
+    0dd62: ldd	r2, Y+1	; 0x01
+    0dd64: ldd	r3, Y+2	; 0x02
+    0dd66: rjmp	.-2342   	;  0xd442
+
+; opcode 0x25  get_rumble  handler 0x0dd68
+    0dd68: ldd	r18, Y+19	; 0x13
+    0dd6a: ldd	r19, Y+20	; 0x14
+    0dd6c: subi	r18, 0xFF	; 255
+    0dd6e: sbci	r19, 0xFF	; 255
+    0dd70: std	Y+20, r19	; 0x14
+    0dd72: std	Y+19, r18	; 0x13
+    0dd74: lds	r18, 0x0145	;  0x800145
+    0dd78: lds	r19, 0x0146	;  0x800146
+    0dd7c: movw	r26, r2
+    0dd7e: ld	r25, -X
+    0dd80: ld	r24, -X
+    0dd82: std	Y+2, r27	; 0x02
+    0dd84: std	Y+1, r26	; 0x01
+    0dd86: movw	r30, r18
+    0dd88: add	r30, r24
+    0dd8a: adc	r31, r25
+    0dd8c: ldd	r22, Z+12	; 0x0c
+    0dd8e: ldi	r23, 0x00	; 0
+    0dd90: ldi	r24, 0x00	; 0
+    0dd92: ldi	r25, 0x00	; 0
+    0dd94: call	0x10ff2	;  0x10ff2
+    0dd98: ldi	r18, 0x33	; 51
+    0dd9a: ldi	r19, 0x33	; 51
+    0dd9c: ldi	r20, 0x23	; 35
+    0dd9e: ldi	r21, 0x40	; 64
+    0dda0: call	0x10ebc	;  0x10ebc
+    0dda4: call	0x10f8c	;  0x10f8c
+    0dda8: ldd	r30, Y+1	; 0x01
+    0ddaa: ldd	r31, Y+2	; 0x02
+    0ddac: std	Z+1, r23	; 0x01
+    0ddae: st	Z, r22
+    0ddb0: rjmp	.-2416   	;  0xd442
+
+; opcode 0x26  load_slot  handler 0x0ddb2
+    0ddb2: movw	r30, r2
+    0ddb4: sbiw	r30, 0x02	; 2
+    0ddb6: ld	r24, Z
+    0ddb8: call	0xd15e	;  0xd15e
+    0ddbc: rjmp	.+3460   	;  0xeb42
+
+; opcode 0x27  abs  handler 0x0ddbe
+    0ddbe: ldd	r18, Y+19	; 0x13
+    0ddc0: ldd	r19, Y+20	; 0x14
+    0ddc2: subi	r18, 0xFF	; 255
+    0ddc4: sbci	r19, 0xFF	; 255
+    0ddc6: std	Y+20, r19	; 0x14
+    0ddc8: std	Y+19, r18	; 0x13
+    0ddca: movw	r30, r2
+    0ddcc: sbiw	r30, 0x02	; 2
+    0ddce: ld	r24, Z
+    0ddd0: ldd	r25, Z+1	; 0x01
+    0ddd2: and	r25, r25
+    0ddd4: brlt	.+2      	;  0xddd8
+    0ddd6: rjmp	.-2454   	;  0xd442
+    0ddd8: neg	r25
+    0ddda: neg	r24
+    0dddc: sbc	r25, r1
+    0ddde: std	Z+1, r25	; 0x01
+    0dde0: st	Z, r24
+    0dde2: rjmp	.-2466   	;  0xd442
+
+; opcode 0x28  reset_leds  handler 0x0dde4
+    0dde4: ldd	r20, Y+19	; 0x13
+    0dde6: ldd	r21, Y+20	; 0x14
+    0dde8: subi	r20, 0xFF	; 255
+    0ddea: sbci	r21, 0xFF	; 255
+    0ddec: std	Y+20, r21	; 0x14
+    0ddee: std	Y+19, r20	; 0x13
+    0ddf0: call	0xd0f2	;  0xd0f2
+    0ddf4: rjmp	.-2484   	;  0xd442
+
+; opcode 0x29  block_rumble  handler 0x0ddf6
+    0ddf6: ldd	r22, Y+19	; 0x13
+    0ddf8: ldd	r23, Y+20	; 0x14
+    0ddfa: subi	r22, 0xFF	; 255
+    0ddfc: sbci	r23, 0xFF	; 255
+    0ddfe: std	Y+20, r23	; 0x14
+    0de00: std	Y+19, r22	; 0x13
+    0de02: call	0xcff6	;  0xcff6
+    0de06: lds	r30, 0x0145	;  0x800145
+    0de0a: lds	r31, 0x0146	;  0x800146
+    0de0e: ldi	r24, 0x01	; 1
+    0de10: std	Z+11, r24	; 0x0b
+    0de12: rjmp	.-2514   	;  0xd442
+
+; opcode 0x2a  reset_rumble  handler 0x0de14
+    0de14: ldd	r24, Y+19	; 0x13
+    0de16: ldd	r25, Y+20	; 0x14
+    0de18: adiw	r24, 0x01	; 1
+    0de1a: std	Y+20, r25	; 0x14
+    0de1c: std	Y+19, r24	; 0x13
+    0de1e: call	0xcff6	;  0xcff6
+    0de22: rjmp	.-2530   	;  0xd442
+
+; opcode 0x2b  vm_tctrl  handler 0x0de24
+    0de24: ldd	r26, Y+19	; 0x13
+    0de26: ldd	r27, Y+20	; 0x14
+    0de28: adiw	r26, 0x01	; 1
+    0de2a: std	Y+20, r27	; 0x14
+    0de2c: std	Y+19, r26	; 0x13
+    0de2e: movw	r30, r2
+    0de30: ld	r23, -Z
+    0de32: ld	r22, -Z
+    0de34: movw	r2, r30
+    0de36: eor	r24, r24
+    0de38: sbrc	r23, 7
+    0de3a: com	r24
+    0de3c: mov	r25, r24
+    0de3e: call	0x10ff2	;  0x10ff2
+    0de42: ldi	r18, 0x66	; 102
+    0de44: ldi	r19, 0x66	; 102
+    0de46: ldi	r20, 0x78	; 120
+    0de48: ldi	r21, 0x41	; 65
+    0de4a: call	0x1115a	;  0x1115a
+    0de4e: call	0x10f8c	;  0x10f8c
+    0de52: sts	0x0141, r23	;  0x800141
+    0de56: sts	0x0140, r22	;  0x800140
+    0de5a: rjmp	.-2586   	;  0xd442
+
+; opcode 0x2c  inv  handler 0x0de5c
+    0de5c: ldd	r18, Y+19	; 0x13
+    0de5e: ldd	r19, Y+20	; 0x14
+    0de60: subi	r18, 0xFF	; 255
+    0de62: sbci	r19, 0xFF	; 255
+    0de64: std	Y+20, r19	; 0x14
+    0de66: std	Y+19, r18	; 0x13
+    0de68: movw	r30, r2
+    0de6a: ld	r25, -Z
+    0de6c: ld	r24, -Z
+    0de6e: neg	r25
+    0de70: neg	r24
+    0de72: sbc	r25, r1
+    0de74: std	Z+1, r25	; 0x01
+    0de76: st	Z, r24
+    0de78: rjmp	.-2616   	;  0xd442
+
+; opcode 0x2d  wiir_offscreen  handler 0x0de7a
+    0de7a: ldd	r20, Y+19	; 0x13
+    0de7c: ldd	r21, Y+20	; 0x14
+    0de7e: subi	r20, 0xFF	; 255
+    0de80: sbci	r21, 0xFF	; 255
+    0de82: std	Y+20, r21	; 0x14
+    0de84: std	Y+19, r20	; 0x13
+    0de86: movw	r24, r14
+    0de88: ldi	r26, 0x19	; 25
+    0de8a: ldi	r27, 0x07	; 7
+    0de8c: ld	r18, X+
+    0de8e: ld	r19, X
+    0de90: cpi	r18, 0xFF	; 255
+    0de92: sbci	r19, 0xFF	; 255
+    0de94: breq	.+4      	;  0xde9a
+    0de96: ldi	r24, 0x00	; 0
+    0de98: ldi	r25, 0x00	; 0
+    0de9a: movw	r30, r2
+    0de9c: st	Z+, r24
+    0de9e: st	Z+, r25
+    0dea0: movw	r2, r30
+    0dea2: rjmp	.-2658   	;  0xd442
+
+; opcode 0x2e  pow  handler 0x0dea4
+    0dea4: ldd	r18, Y+19	; 0x13
+    0dea6: ldd	r19, Y+20	; 0x14
+    0dea8: subi	r18, 0xFF	; 255
+    0deaa: sbci	r19, 0xFF	; 255
+    0deac: std	Y+20, r19	; 0x14
+    0deae: std	Y+19, r18	; 0x13
+    0deb0: movw	r26, r2
+    0deb2: ld	r25, -X
+    0deb4: ld	r24, -X
+    0deb6: cp	r1, r24
+    0deb8: cpc	r1, r25
+    0deba: brge	.+16     	;  0xdecc
+    0debc: movw	r30, r2
+    0debe: sbiw	r30, 0x04	; 4
+    0dec0: ld	r20, Z
+    0dec2: ldd	r21, Z+1	; 0x01
+    0dec4: movw	r18, r14
+    0dec6: ldd	r30, Y+19	; 0x13
+    0dec8: ldd	r31, Y+20	; 0x14
+    0deca: rjmp	.+12     	;  0xded8
+    0decc: movw	r30, r2
+    0dece: sbiw	r30, 0x04	; 4
+    0ded0: std	Z+1, r1	; 0x01
+    0ded2: st	Z, r1
+    0ded4: movw	r2, r26
+    0ded6: rjmp	.-2710   	;  0xd442
+    0ded8: movw	r22, r18
+    0deda: mul	r22, r20
+    0dedc: movw	r18, r0
+    0dede: mul	r22, r21
+    0dee0: add	r19, r0
+    0dee2: mul	r23, r20
+    0dee4: add	r19, r0
+    0dee6: eor	r1, r1
+    0dee8: sbiw	r24, 0x01	; 1
+    0deea: sbiw	r24, 0x00	; 0
+    0deec: brne	.-22     	;  0xded8
+    0deee: std	Y+20, r31	; 0x14
+    0def0: std	Y+19, r30	; 0x13
+    0def2: movw	r30, r2
+    0def4: sbiw	r30, 0x02	; 2
+    0def6: std	Z+1, r1	; 0x01
+    0def8: st	Z, r1
+    0defa: sbiw	r30, 0x02	; 2
+    0defc: std	Z+1, r19	; 0x01
+    0defe: st	Z, r18
+    0df00: movw	r2, r26
+    0df02: rjmp	.-2754   	;  0xd442
+
+; opcode 0x2f  isqrt  handler 0x0df04
+    0df04: ldd	r24, Y+19	; 0x13
+    0df06: ldd	r25, Y+20	; 0x14
+    0df08: adiw	r24, 0x01	; 1
+    0df0a: std	Y+20, r25	; 0x14
+    0df0c: std	Y+19, r24	; 0x13
+    0df0e: movw	r30, r2
+    0df10: sbiw	r30, 0x02	; 2
+    0df12: ld	r24, Z
+    0df14: ldd	r25, Z+1	; 0x01
+    0df16: and	r25, r25
+    0df18: brge	.+10     	;  0xdf24
+    0df1a: neg	r25
+    0df1c: neg	r24
+    0df1e: sbc	r25, r1
+    0df20: std	Z+1, r25	; 0x01
+    0df22: st	Z, r24
+    0df24: movw	r26, r2
+    0df26: ld	r25, -X
+    0df28: ld	r24, -X
+    0df2a: std	Y+2, r27	; 0x02
+    0df2c: std	Y+1, r26	; 0x01
+    0df2e: call	0xcf14	;  0xcf14
+    0df32: ldd	r30, Y+1	; 0x01
+    0df34: ldd	r31, Y+2	; 0x02
+    0df36: std	Z+1, r25	; 0x01
+    0df38: st	Z, r24
+    0df3a: rjmp	.-2810   	;  0xd442
+
+; opcode 0x30  stickize  handler 0x0df3c
+    0df3c: ldd	r18, Y+19	; 0x13
+    0df3e: ldd	r19, Y+20	; 0x14
+    0df40: subi	r18, 0xFF	; 255
+    0df42: sbci	r19, 0xFF	; 255
+    0df44: std	Y+20, r19	; 0x14
+    0df46: std	Y+19, r18	; 0x13
+    0df48: movw	r20, r2
+    0df4a: subi	r20, 0x06	; 6
+    0df4c: sbc	r21, r1
+    0df4e: std	Y+2, r21	; 0x02
+    0df50: std	Y+1, r20	; 0x01
+    0df52: movw	r26, r20
+    0df54: ld	r0, X+
+    0df56: ld	r27, X
+    0df58: mov	r26, r0
+    0df5a: std	Y+10, r27	; 0x0a
+    0df5c: std	Y+9, r26	; 0x09
+    0df5e: movw	r30, r26
+    0df60: add	r30, r30
+    0df62: adc	r31, r31
+    0df64: add	r30, r30
+    0df66: adc	r31, r31
+    0df68: subi	r30, 0x59	; 89
+    0df6a: sbci	r31, 0xF9	; 249
+    0df6c: ld	r27, Z
+    0df6e: std	Y+11, r27	; 0x0b
+    0df70: mov	r20, r27
+    0df72: sbrc	r20, 7
+    0df74: neg	r20
+    0df76: movw	r30, r2
+    0df78: sbiw	r30, 0x04	; 4
+    0df7a: ld	r0, Z+
+    0df7c: ld	r31, Z
+    0df7e: mov	r30, r0
+    0df80: add	r30, r30
+    0df82: adc	r31, r31
+    0df84: add	r30, r30
+    0df86: adc	r31, r31
+    0df88: subi	r30, 0x59	; 89
+    0df8a: sbci	r31, 0xF9	; 249
+    0df8c: ld	r30, Z
+    0df8e: sbrc	r30, 7
+    0df90: neg	r30
+    0df92: mov	r21, r30
+    0df94: cp	r30, r20
+    0df96: brge	.+2      	;  0xdf9a
+    0df98: mov	r21, r20
+    0df9a: movw	r26, r2
+    0df9c: sbiw	r26, 0x02	; 2
+    0df9e: ld	r18, X+
+    0dfa0: ld	r19, X
+    0dfa2: mulsu	r21, r18
+    0dfa4: movw	r24, r0
+    0dfa6: mul	r21, r19
+    0dfa8: add	r25, r0
+    0dfaa: eor	r1, r1
+    0dfac: ldi	r22, 0x64	; 100
+    0dfae: ldi	r23, 0x00	; 0
+    0dfb0: call	0x10d8e	;  0x10d8e
+    0dfb4: std	Y+4, r23	; 0x04
+    0dfb6: std	Y+3, r22	; 0x03
+    0dfb8: std	Y+16, r23	; 0x10
+    0dfba: std	Y+15, r22	; 0x0f
+    0dfbc: muls	r30, r30
+    0dfbe: movw	r24, r0
+    0dfc0: eor	r1, r1
+    0dfc2: muls	r20, r20
+    0dfc4: add	r24, r0
+    0dfc6: adc	r25, r1
+    0dfc8: eor	r1, r1
+    0dfca: call	0xcf14	;  0xcf14
+    0dfce: movw	r18, r24
+    0dfd0: ldd	r30, Y+15	; 0x0f
+    0dfd2: ldd	r31, Y+16	; 0x10
+    0dfd4: cp	r30, r24
+    0dfd6: cpc	r31, r25
+    0dfd8: brcs	.+2      	;  0xdfdc
+    0dfda: rjmp	.+2894   	;  0xeb2a
+    0dfdc: ldd	r24, Y+9	; 0x09
+    0dfde: ldd	r25, Y+10	; 0x0a
+    0dfe0: add	r24, r24
+    0dfe2: adc	r25, r25
+    0dfe4: add	r24, r24
+    0dfe6: adc	r25, r25
+    0dfe8: movw	r30, r24
+    0dfea: subi	r30, 0x59	; 89
+    0dfec: sbci	r31, 0xF9	; 249
+    0dfee: ldd	r22, Y+11	; 0x0b
+    0dff0: ldd	r20, Y+3	; 0x03
+    0dff2: ldd	r21, Y+4	; 0x04
+    0dff4: mulsu	r22, r20
+    0dff6: movw	r24, r0
+    0dff8: mul	r22, r21
+    0dffa: add	r25, r0
+    0dffc: eor	r1, r1
+    0dffe: movw	r22, r18
+    0e000: call	0x10d8e	;  0x10d8e
+    0e004: st	Z, r22
+    0e006: movw	r30, r2
+    0e008: sbiw	r30, 0x04	; 4
+    0e00a: ld	r24, Z
+    0e00c: ldd	r25, Z+1	; 0x01
+    0e00e: add	r24, r24
+    0e010: adc	r25, r25
+    0e012: add	r24, r24
+    0e014: adc	r25, r25
+    0e016: movw	r30, r24
+    0e018: subi	r30, 0x59	; 89
+    0e01a: sbci	r31, 0xF9	; 249
+    0e01c: ld	r20, Z
+    0e01e: ldd	r22, Y+3	; 0x03
+    0e020: ldd	r23, Y+4	; 0x04
+    0e022: mulsu	r20, r22
+    0e024: movw	r24, r0
+    0e026: mul	r20, r23
+    0e028: add	r25, r0
+    0e02a: eor	r1, r1
+    0e02c: movw	r22, r18
+    0e02e: call	0x10d8e	;  0x10d8e
+    0e032: st	Z, r22
+    0e034: ldd	r2, Y+1	; 0x01
+    0e036: ldd	r3, Y+2	; 0x02
+    0e038: rjmp	.-3064   	;  0xd442
+
+; opcode 0x31  unmap  handler 0x0e03a
+    0e03a: ldd	r18, Y+19	; 0x13
+    0e03c: ldd	r19, Y+20	; 0x14
+    0e03e: subi	r18, 0xFE	; 254
+    0e040: sbci	r19, 0xFF	; 255
+    0e042: ldd	r26, Y+19	; 0x13
+    0e044: ldd	r27, Y+20	; 0x14
+    0e046: adiw	r26, 0x01	; 1
+    0e048: ld	r30, X
+    0e04a: cpi	r30, 0xFF	; 255
+    0e04c: brne	.+20     	;  0xe062
+    0e04e: ldi	r30, 0x3D	; 61
+    0e050: ldi	r31, 0x17	; 23
+    0e052: ldi	r24, 0x79	; 121
+    0e054: ldi	r25, 0x17	; 23
+    0e056: st	Z+, r16
+    0e058: st	Z+, r17
+    0e05a: cp	r30, r24
+    0e05c: cpc	r31, r25
+    0e05e: brne	.-10     	;  0xe056
+    0e060: rjmp	.+2768   	;  0xeb32
+    0e062: ldi	r31, 0x00	; 0
+    0e064: add	r30, r30
+    0e066: adc	r31, r31
+    0e068: subi	r30, 0xC3	; 195
+    0e06a: sbci	r31, 0xE8	; 232
+    0e06c: std	Z+1, r17	; 0x01
+    0e06e: st	Z, r16
+    0e070: std	Y+20, r19	; 0x14
+    0e072: std	Y+19, r18	; 0x13
+    0e074: rjmp	.-3124   	;  0xd442
+
+; opcode 0x32  deadzone  handler 0x0e076
+    0e076: ldd	r30, Y+19	; 0x13
+    0e078: ldd	r31, Y+20	; 0x14
+    0e07a: adiw	r30, 0x01	; 1
+    0e07c: std	Y+20, r31	; 0x14
+    0e07e: std	Y+19, r30	; 0x13
+    0e080: movw	r18, r2
+    0e082: subi	r18, 0x08	; 8
+    0e084: sbc	r19, r1
+    0e086: std	Y+10, r19	; 0x0a
+    0e088: std	Y+9, r18	; 0x09
+    0e08a: movw	r26, r18
+    0e08c: ld	r0, X+
+    0e08e: ld	r27, X
+    0e090: mov	r26, r0
+    0e092: std	Y+12, r27	; 0x0c
+    0e094: std	Y+11, r26	; 0x0b
+    0e096: movw	r30, r26
+    0e098: add	r30, r30
+    0e09a: adc	r31, r31
+    0e09c: add	r30, r30
+    0e09e: adc	r31, r31
+    0e0a0: subi	r30, 0x59	; 89
+    0e0a2: sbci	r31, 0xF9	; 249
+    0e0a4: ld	r27, Z
+    0e0a6: std	Y+1, r27	; 0x01
+    0e0a8: movw	r30, r2
+    0e0aa: sbiw	r30, 0x06	; 6
+    0e0ac: ld	r0, Z+
+    0e0ae: ld	r31, Z
+    0e0b0: mov	r30, r0
+    0e0b2: add	r30, r30
+    0e0b4: adc	r31, r31
+    0e0b6: add	r30, r30
+    0e0b8: adc	r31, r31
+    0e0ba: subi	r30, 0x59	; 89
+    0e0bc: sbci	r31, 0xF9	; 249
+    0e0be: ld	r18, Z
+    0e0c0: std	Y+3, r18	; 0x03
+    0e0c2: movw	r30, r2
+    0e0c4: sbiw	r30, 0x04	; 4
+    0e0c6: ld	r24, Z
+    0e0c8: ldd	r25, Z+1	; 0x01
+    0e0ca: cpi	r24, 0x65	; 101
+    0e0cc: cpc	r25, r1
+    0e0ce: breq	.+2      	;  0xe0d2
+    0e0d0: rjmp	.+204    	;  0xe19e
+    0e0d2: cpse	r27, r1
+    0e0d4: rjmp	.+6      	;  0xe0dc
+    0e0d6: and	r18, r18
+    0e0d8: brne	.+2      	;  0xe0dc
+    0e0da: rjmp	.+174    	;  0xe18a
+    0e0dc: ldd	r20, Y+3	; 0x03
+    0e0de: eor	r21, r21
+    0e0e0: sbrc	r20, 7
+    0e0e2: com	r21
+    0e0e4: std	Y+16, r21	; 0x10
+    0e0e6: std	Y+15, r20	; 0x0f
+    0e0e8: mul	r20, r20
+    0e0ea: movw	r24, r0
+    0e0ec: mul	r20, r21
+    0e0ee: add	r25, r0
+    0e0f0: add	r25, r0
+    0e0f2: eor	r1, r1
+    0e0f4: ldd	r21, Y+1	; 0x01
+    0e0f6: muls	r21, r21
+    0e0f8: add	r24, r0
+    0e0fa: adc	r25, r1
+    0e0fc: eor	r1, r1
+    0e0fe: call	0xcf14	;  0xcf14
+    0e102: movw	r18, r24
+    0e104: movw	r30, r2
+    0e106: sbiw	r30, 0x02	; 2
+    0e108: ld	r20, Z
+    0e10a: ldd	r21, Z+1	; 0x01
+    0e10c: std	Y+18, r21	; 0x12
+    0e10e: std	Y+17, r20	; 0x11
+    0e110: ldd	r22, Y+1	; 0x01
+    0e112: mov	r20, r22
+    0e114: eor	r21, r21
+    0e116: sbrc	r20, 7
+    0e118: com	r21
+    0e11a: ldd	r30, Y+17	; 0x11
+    0e11c: ldd	r31, Y+18	; 0x12
+    0e11e: mul	r20, r30
+    0e120: movw	r24, r0
+    0e122: mul	r20, r31
+    0e124: add	r25, r0
+    0e126: mul	r21, r30
+    0e128: add	r25, r0
+    0e12a: eor	r1, r1
+    0e12c: movw	r22, r18
+    0e12e: call	0x10d8e	;  0x10d8e
+    0e132: and	r23, r23
+    0e134: brlt	.+10     	;  0xe140
+    0e136: movw	r30, r2
+    0e138: sbiw	r30, 0x04	; 4
+    0e13a: std	Z+1, r23	; 0x01
+    0e13c: st	Z, r22
+    0e13e: rjmp	.+16     	;  0xe150
+    0e140: movw	r30, r2
+    0e142: sbiw	r30, 0x04	; 4
+    0e144: eor	r24, r24
+    0e146: eor	r25, r25
+    0e148: sub	r24, r22
+    0e14a: sbc	r25, r23
+    0e14c: std	Z+1, r25	; 0x01
+    0e14e: st	Z, r24
+    0e150: ldd	r20, Y+15	; 0x0f
+    0e152: ldd	r21, Y+16	; 0x10
+    0e154: ldd	r30, Y+17	; 0x11
+    0e156: ldd	r31, Y+18	; 0x12
+    0e158: mul	r20, r30
+    0e15a: movw	r24, r0
+    0e15c: mul	r20, r31
+    0e15e: add	r25, r0
+    0e160: mul	r21, r30
+    0e162: add	r25, r0
+    0e164: eor	r1, r1
+    0e166: movw	r22, r18
+    0e168: call	0x10d8e	;  0x10d8e
+    0e16c: and	r23, r23
+    0e16e: brlt	.+10     	;  0xe17a
+    0e170: movw	r30, r2
+    0e172: sbiw	r30, 0x02	; 2
+    0e174: std	Z+1, r23	; 0x01
+    0e176: st	Z, r22
+    0e178: rjmp	.+36     	;  0xe19e
+    0e17a: movw	r30, r2
+    0e17c: sbiw	r30, 0x02	; 2
+    0e17e: neg	r23
+    0e180: neg	r22
+    0e182: sbc	r23, r1
+    0e184: std	Z+1, r23	; 0x01
+    0e186: st	Z, r22
+    0e188: rjmp	.+20     	;  0xe19e
+    0e18a: movw	r30, r2
+    0e18c: sbiw	r30, 0x04	; 4
+    0e18e: std	Z+1, r1	; 0x01
+    0e190: st	Z, r1
+    0e192: adiw	r30, 0x02	; 2
+    0e194: std	Z+1, r1	; 0x01
+    0e196: st	Z, r1
+    0e198: ldd	r2, Y+9	; 0x09
+    0e19a: ldd	r3, Y+10	; 0x0a
+    0e19c: rjmp	.-3420   	;  0xd442
+    0e19e: ldd	r31, Y+1	; 0x01
+    0e1a0: and	r31, r31
+    0e1a2: brne	.+2      	;  0xe1a6
+    0e1a4: rjmp	.+124    	;  0xe222
+    0e1a6: brlt	.+20     	;  0xe1bc
+    0e1a8: movw	r30, r2
+    0e1aa: sbiw	r30, 0x04	; 4
+    0e1ac: ld	r24, Z
+    0e1ae: ldd	r25, Z+1	; 0x01
+    0e1b0: ldd	r18, Y+1	; 0x01
+    0e1b2: add	r24, r18
+    0e1b4: adc	r25, r1
+    0e1b6: sbrc	r18, 7
+    0e1b8: dec	r25
+    0e1ba: rjmp	.+26     	;  0xe1d6
+    0e1bc: ldd	r20, Y+1	; 0x01
+    0e1be: mov	r18, r20
+    0e1c0: eor	r19, r19
+    0e1c2: sbrc	r18, 7
+    0e1c4: com	r19
+    0e1c6: movw	r30, r2
+    0e1c8: sbiw	r30, 0x04	; 4
+    0e1ca: ld	r24, Z
+    0e1cc: ldd	r25, Z+1	; 0x01
+    0e1ce: movw	r22, r18
+    0e1d0: sub	r22, r24
+    0e1d2: sbc	r23, r25
+    0e1d4: movw	r24, r22
+    0e1d6: cpi	r24, 0x65	; 101
+    0e1d8: cpc	r25, r1
+    0e1da: brlt	.+22     	;  0xe1f2
+    0e1dc: ldd	r30, Y+11	; 0x0b
+    0e1de: ldd	r31, Y+12	; 0x0c
+    0e1e0: add	r30, r30
+    0e1e2: adc	r31, r31
+    0e1e4: add	r30, r30
+    0e1e6: adc	r31, r31
+    0e1e8: subi	r30, 0x59	; 89
+    0e1ea: sbci	r31, 0xF9	; 249
+    0e1ec: ldi	r24, 0x64	; 100
+    0e1ee: st	Z, r24
+    0e1f0: rjmp	.+48     	;  0xe222
+    0e1f2: cpi	r24, 0x9C	; 156
+    0e1f4: ldi	r23, 0xFF	; 255
+    0e1f6: cpc	r25, r23
+    0e1f8: brge	.+22     	;  0xe210
+    0e1fa: ldd	r30, Y+11	; 0x0b
+    0e1fc: ldd	r31, Y+12	; 0x0c
+    0e1fe: add	r30, r30
+    0e200: adc	r31, r31
+    0e202: add	r30, r30
+    0e204: adc	r31, r31
+    0e206: subi	r30, 0x59	; 89
+    0e208: sbci	r31, 0xF9	; 249
+    0e20a: ldi	r24, 0x9C	; 156
+    0e20c: st	Z, r24
+    0e20e: rjmp	.+18     	;  0xe222
+    0e210: ldd	r30, Y+11	; 0x0b
+    0e212: ldd	r31, Y+12	; 0x0c
+    0e214: add	r30, r30
+    0e216: adc	r31, r31
+    0e218: add	r30, r30
+    0e21a: adc	r31, r31
+    0e21c: subi	r30, 0x59	; 89
+    0e21e: sbci	r31, 0xF9	; 249
+    0e220: st	Z, r24
+    0e222: ldd	r24, Y+3	; 0x03
+    0e224: and	r24, r24
+    0e226: brne	.+2      	;  0xe22a
+    0e228: rjmp	.+2320   	;  0xeb3a
+    0e22a: brlt	.+20     	;  0xe240
+    0e22c: movw	r30, r2
+    0e22e: sbiw	r30, 0x02	; 2
+    0e230: ld	r24, Z
+    0e232: ldd	r25, Z+1	; 0x01
+    0e234: ldd	r26, Y+3	; 0x03
+    0e236: add	r24, r26
+    0e238: adc	r25, r1
+    0e23a: sbrc	r26, 7
+    0e23c: dec	r25
+    0e23e: rjmp	.+26     	;  0xe25a
+    0e240: ldd	r27, Y+3	; 0x03
+    0e242: mov	r18, r27
+    0e244: eor	r19, r19
+    0e246: sbrc	r18, 7
+    0e248: com	r19
+    0e24a: movw	r30, r2
+    0e24c: sbiw	r30, 0x02	; 2
+    0e24e: ld	r24, Z
+    0e250: ldd	r25, Z+1	; 0x01
+    0e252: movw	r30, r18
+    0e254: sub	r30, r24
+    0e256: sbc	r31, r25
+    0e258: movw	r24, r30
+    0e25a: cpi	r24, 0x65	; 101
+    0e25c: cpc	r25, r1
+    0e25e: brlt	.+32     	;  0xe280
+    0e260: movw	r30, r2
+    0e262: sbiw	r30, 0x06	; 6
+    0e264: ld	r0, Z+
+    0e266: ld	r31, Z
+    0e268: mov	r30, r0
+    0e26a: add	r30, r30
+    0e26c: adc	r31, r31
+    0e26e: add	r30, r30
+    0e270: adc	r31, r31
+    0e272: subi	r30, 0x59	; 89
+    0e274: sbci	r31, 0xF9	; 249
+    0e276: ldi	r24, 0x64	; 100
+    0e278: st	Z, r24
+    0e27a: ldd	r2, Y+9	; 0x09
+    0e27c: ldd	r3, Y+10	; 0x0a
+    0e27e: rjmp	.-3646   	;  0xd442
+    0e280: cpi	r24, 0x9C	; 156
+    0e282: ldi	r31, 0xFF	; 255
+    0e284: cpc	r25, r31
+    0e286: brge	.+32     	;  0xe2a8
+    0e288: movw	r30, r2
+    0e28a: sbiw	r30, 0x06	; 6
+    0e28c: ld	r0, Z+
+    0e28e: ld	r31, Z
+    0e290: mov	r30, r0
+    0e292: add	r30, r30
+    0e294: adc	r31, r31
+    0e296: add	r30, r30
+    0e298: adc	r31, r31
+    0e29a: subi	r30, 0x59	; 89
+    0e29c: sbci	r31, 0xF9	; 249
+    0e29e: ldi	r24, 0x9C	; 156
+    0e2a0: st	Z, r24
+    0e2a2: ldd	r2, Y+9	; 0x09
+    0e2a4: ldd	r3, Y+10	; 0x0a
+    0e2a6: rjmp	.-3686   	;  0xd442
+    0e2a8: movw	r30, r2
+    0e2aa: sbiw	r30, 0x06	; 6
+    0e2ac: ld	r0, Z+
+    0e2ae: ld	r31, Z
+    0e2b0: mov	r30, r0
+    0e2b2: add	r30, r30
+    0e2b4: adc	r31, r31
+    0e2b6: add	r30, r30
+    0e2b8: adc	r31, r31
+    0e2ba: subi	r30, 0x59	; 89
+    0e2bc: sbci	r31, 0xF9	; 249
+    0e2be: st	Z, r24
+    0e2c0: ldd	r2, Y+9	; 0x09
+    0e2c2: ldd	r3, Y+10	; 0x0a
+    0e2c4: rjmp	.-3716   	;  0xd442
+
+; opcode 0x33  mod  handler 0x0e2c6
+    0e2c6: ldd	r18, Y+19	; 0x13
+    0e2c8: ldd	r19, Y+20	; 0x14
+    0e2ca: subi	r18, 0xFF	; 255
+    0e2cc: sbci	r19, 0xFF	; 255
+    0e2ce: std	Y+20, r19	; 0x14
+    0e2d0: std	Y+19, r18	; 0x13
+    0e2d2: movw	r30, r2
+    0e2d4: ldi	r19, 0x04	; 4
+    0e2d6: sub	r2, r19
+    0e2d8: sbc	r3, r1
+    0e2da: movw	r26, r2
+    0e2dc: ld	r24, X+
+    0e2de: ld	r25, X
+    0e2e0: ld	r23, -Z
+    0e2e2: ld	r22, -Z
+    0e2e4: call	0x10d8e	;  0x10d8e
+    0e2e8: movw	r26, r2
+    0e2ea: st	X+, r24
+    0e2ec: st	X, r25
+    0e2ee: movw	r2, r30
+    0e2f0: rjmp	.-3760   	;  0xd442
+
+; opcode 0x34  set_pvar  handler 0x0e2f2
+    0e2f2: ldd	r30, Y+19	; 0x13
+    0e2f4: ldd	r31, Y+20	; 0x14
+    0e2f6: adiw	r30, 0x01	; 1
+    0e2f8: std	Y+20, r31	; 0x14
+    0e2fa: std	Y+19, r30	; 0x13
+    0e2fc: movw	r18, r2
+    0e2fe: subi	r18, 0x04	; 4
+    0e300: sbc	r19, r1
+    0e302: std	Y+2, r19	; 0x02
+    0e304: std	Y+1, r18	; 0x01
+    0e306: movw	r26, r18
+    0e308: ld	r24, X+
+    0e30a: ld	r25, X
+    0e30c: sbiw	r26, 0x01	; 1
+    0e30e: and	r25, r25
+    0e310: brge	.+22     	;  0xe328
+    0e312: movw	r30, r18
+    0e314: andi	r25, 0x7F	; 127
+    0e316: lds	r18, 0x0142	;  0x800142
+    0e31a: ldi	r27, 0x10	; 16
+    0e31c: mul	r18, r27
+    0e31e: add	r24, r0
+    0e320: adc	r25, r1
+    0e322: eor	r1, r1
+    0e324: std	Z+1, r25	; 0x01
+    0e326: st	Z, r24
+    0e328: movw	r30, r2
+    0e32a: sbiw	r30, 0x02	; 2
+    0e32c: ld	r22, Z
+    0e32e: ldd	r23, Z+1	; 0x01
+    0e330: sbiw	r30, 0x02	; 2
+    0e332: ld	r24, Z
+    0e334: call	0x1099a	;  0x1099a
+    0e338: ldd	r2, Y+1	; 0x01
+    0e33a: ldd	r3, Y+2	; 0x02
+    0e33c: rjmp	.-3836   	;  0xd442
+
+; opcode 0x35  get_pvar  handler 0x0e33e
+    0e33e: ldd	r30, Y+19	; 0x13
+    0e340: ldd	r31, Y+20	; 0x14
+    0e342: adiw	r30, 0x01	; 1
+    0e344: std	Y+20, r31	; 0x14
+    0e346: std	Y+19, r30	; 0x13
+    0e348: movw	r18, r2
+    0e34a: subi	r18, 0x06	; 6
+    0e34c: sbc	r19, r1
+    0e34e: std	Y+2, r19	; 0x02
+    0e350: std	Y+1, r18	; 0x01
+    0e352: movw	r30, r2
+    0e354: sbiw	r30, 0x08	; 8
+    0e356: ld	r24, Z
+    0e358: ldd	r25, Z+1	; 0x01
+    0e35a: and	r25, r25
+    0e35c: brge	.+20     	;  0xe372
+    0e35e: andi	r25, 0x7F	; 127
+    0e360: lds	r18, 0x0142	;  0x800142
+    0e364: ldi	r19, 0x10	; 16
+    0e366: mul	r18, r19
+    0e368: add	r24, r0
+    0e36a: adc	r25, r1
+    0e36c: eor	r1, r1
+    0e36e: std	Z+1, r25	; 0x01
+    0e370: st	Z, r24
+    0e372: movw	r30, r2
+    0e374: sbiw	r30, 0x02	; 2
+    0e376: ld	r18, Z
+    0e378: ldd	r19, Z+1	; 0x01
+    0e37a: sbiw	r30, 0x02	; 2
+    0e37c: ld	r20, Z
+    0e37e: ldd	r21, Z+1	; 0x01
+    0e380: sbiw	r30, 0x02	; 2
+    0e382: ld	r22, Z
+    0e384: ldd	r23, Z+1	; 0x01
+    0e386: ldi	r24, 0x08	; 8
+    0e388: sub	r2, r24
+    0e38a: sbc	r3, r1
+    0e38c: movw	r26, r2
+    0e38e: ld	r24, X
+    0e390: call	0x1094c	;  0x1094c
+    0e394: movw	r30, r2
+    0e396: std	Z+1, r25	; 0x01
+    0e398: st	Z, r24
+    0e39a: ldd	r2, Y+1	; 0x01
+    0e39c: ldd	r3, Y+2	; 0x02
+    0e39e: rjmp	.-3934   	;  0xd442
+
+; opcode 0x36  call  handler 0x0e3a0
+    0e3a0: lds	r24, 0x073B	;  0x80073b
+    0e3a4: lds	r25, 0x073C	;  0x80073c
+    0e3a8: sub	r4, r24
+    0e3aa: sbc	r5, r25
+    0e3ac: movw	r18, r4
+    0e3ae: asr	r19
+    0e3b0: ror	r18
+    0e3b2: ldd	r26, Y+19	; 0x13
+    0e3b4: ldd	r27, Y+20	; 0x14
+    0e3b6: adiw	r26, 0x04	; 4
+    0e3b8: ld	r24, X
+    0e3ba: sbiw	r26, 0x04	; 4
+    0e3bc: ldi	r25, 0x00	; 0
+    0e3be: eor	r25, r25
+    0e3c0: lsr	r24
+    0e3c2: ror	r25
+    0e3c4: eor	r24, r24
+    0e3c6: or	r24, r18
+    0e3c8: or	r25, r19
+    0e3ca: movw	r30, r2
+    0e3cc: std	Z+1, r25	; 0x01
+    0e3ce: st	Z, r24
+    0e3d0: ldd	r24, Y+7	; 0x07
+    0e3d2: ldd	r25, Y+8	; 0x08
+    0e3d4: add	r24, r26
+    0e3d6: adc	r25, r27
+    0e3d8: std	Z+3, r25	; 0x03
+    0e3da: std	Z+2, r24	; 0x02
+    0e3dc: adiw	r26, 0x03	; 3
+    0e3de: ld	r24, X
+    0e3e0: sbiw	r26, 0x03	; 3
+    0e3e2: ldi	r25, 0x00	; 0
+    0e3e4: add	r24, r24
+    0e3e6: adc	r25, r25
+    0e3e8: movw	r4, r2
+    0e3ea: sub	r4, r24
+    0e3ec: sbc	r5, r25
+    0e3ee: adiw	r26, 0x01	; 1
+    0e3f0: ld	r24, X+
+    0e3f2: ld	r25, X
+    0e3f4: sbiw	r26, 0x02	; 2
+    0e3f6: movw	r18, r24
+    0e3f8: subi	r18, 0xC3	; 195
+    0e3fa: sbci	r19, 0xF8	; 248
+    0e3fc: std	Y+20, r19	; 0x14
+    0e3fe: std	Y+19, r18	; 0x13
+    0e400: movw	r20, r2
+    0e402: subi	r20, 0xFC	; 252
+    0e404: sbci	r21, 0xFF	; 255
+    0e406: movw	r2, r20
+    0e408: rjmp	.-4040   	;  0xd442
+
+; opcode 0x37  ret  handler 0x0e40a
+    0e40a: ldd	r26, Y+19	; 0x13
+    0e40c: ldd	r27, Y+20	; 0x14
+    0e40e: adiw	r26, 0x01	; 1
+    0e410: ld	r24, X
+    0e412: and	r24, r24
+    0e414: breq	.+18     	;  0xe428
+    0e416: movw	r30, r2
+    0e418: sbiw	r30, 0x06	; 6
+    0e41a: movw	r20, r2
+    0e41c: subi	r20, 0x04	; 4
+    0e41e: sbc	r21, r1
+    0e420: ldi	r27, 0x02	; 2
+    0e422: sub	r2, r27
+    0e424: sbc	r3, r1
+    0e426: rjmp	.+14     	;  0xe436
+    0e428: movw	r30, r2
+    0e42a: sbiw	r30, 0x04	; 4
+    0e42c: movw	r20, r2
+    0e42e: subi	r20, 0x02	; 2
+    0e430: sbc	r21, r1
+    0e432: mov	r2, r1
+    0e434: mov	r3, r1
+    0e436: ld	r24, Z
+    0e438: ldd	r25, Z+1	; 0x01
+    0e43a: and	r25, r25
+    0e43c: brge	.+32     	;  0xe45e
+    0e43e: movw	r18, r4
+    0e440: subi	r18, 0xFE	; 254
+    0e442: sbci	r19, 0xFF	; 255
+    0e444: cp	r2, r1
+    0e446: cpc	r3, r1
+    0e448: breq	.+8      	;  0xe452
+    0e44a: movw	r26, r2
+    0e44c: ld	r24, X+
+    0e44e: ld	r25, X
+    0e450: rjmp	.+4      	;  0xe456
+    0e452: ldi	r24, 0x00	; 0
+    0e454: ldi	r25, 0x00	; 0
+    0e456: movw	r26, r4
+    0e458: st	X+, r24
+    0e45a: st	X, r25
+    0e45c: movw	r4, r18
+    0e45e: ld	r24, Z
+    0e460: ldd	r25, Z+1	; 0x01
+    0e462: add	r24, r24
+    0e464: adc	r25, r25
+    0e466: lds	r18, 0x073B	;  0x80073b
+    0e46a: lds	r19, 0x073C	;  0x80073c
+    0e46e: movw	r30, r20
+    0e470: ld	r20, Z
+    0e472: ldd	r21, Z+1	; 0x01
+    0e474: movw	r22, r20
+    0e476: subi	r22, 0xC3	; 195
+    0e478: sbci	r23, 0xF8	; 248
+    0e47a: std	Y+20, r23	; 0x14
+    0e47c: std	Y+19, r22	; 0x13
+    0e47e: movw	r2, r4
+    0e480: movw	r4, r18
+    0e482: add	r4, r24
+    0e484: adc	r5, r25
+    0e486: jmp	0xd442	;  0xd442
+
+; opcode 0x38  load_local  handler 0x0e48a
+    0e48a: ldd	r26, Y+19	; 0x13
+    0e48c: ldd	r27, Y+20	; 0x14
+    0e48e: adiw	r26, 0x01	; 1
+    0e490: ld	r30, X+
+    0e492: ld	r31, X
+    0e494: sbiw	r26, 0x02	; 2
+    0e496: add	r30, r30
+    0e498: adc	r31, r31
+    0e49a: add	r30, r4
+    0e49c: adc	r31, r5
+    0e49e: ld	r24, Z
+    0e4a0: ldd	r25, Z+1	; 0x01
+    0e4a2: movw	r30, r2
+    0e4a4: st	Z+, r24
+    0e4a6: st	Z+, r25
+    0e4a8: movw	r2, r30
+    0e4aa: adiw	r26, 0x03	; 3
+    0e4ac: std	Y+20, r27	; 0x14
+    0e4ae: std	Y+19, r26	; 0x13
+    0e4b0: jmp	0xd442	;  0xd442
+
+; opcode 0x39  store_local  handler 0x0e4b4
+    0e4b4: movw	r30, r2
+    0e4b6: ld	r25, -Z
+    0e4b8: ld	r24, -Z
+    0e4ba: ldd	r26, Y+19	; 0x13
+    0e4bc: ldd	r27, Y+20	; 0x14
+    0e4be: adiw	r26, 0x01	; 1
+    0e4c0: ld	r18, X+
+    0e4c2: ld	r19, X
+    0e4c4: sbiw	r26, 0x02	; 2
+    0e4c6: movw	r26, r18
+    0e4c8: add	r26, r26
+    0e4ca: adc	r27, r27
+    0e4cc: add	r26, r4
+    0e4ce: adc	r27, r5
+    0e4d0: st	X+, r24
+    0e4d2: st	X, r25
+    0e4d4: movw	r2, r30
+    0e4d6: ldd	r30, Y+19	; 0x13
+    0e4d8: ldd	r31, Y+20	; 0x14
+    0e4da: adiw	r30, 0x03	; 3
+    0e4dc: std	Y+20, r31	; 0x14
+    0e4de: std	Y+19, r30	; 0x13
+    0e4e0: jmp	0xd442	;  0xd442
+
+; opcode 0x3a  set_ledx  handler 0x0e4e4
+    0e4e4: ldd	r18, Y+19	; 0x13
+    0e4e6: ldd	r19, Y+20	; 0x14
+    0e4e8: subi	r18, 0xFF	; 255
+    0e4ea: sbci	r19, 0xFF	; 255
+    0e4ec: std	Y+20, r19	; 0x14
+    0e4ee: std	Y+19, r18	; 0x13
+    0e4f0: movw	r20, r2
+    0e4f2: subi	r20, 0x04	; 4
+    0e4f4: sbc	r21, r1
+    0e4f6: std	Y+2, r21	; 0x02
+    0e4f8: std	Y+1, r20	; 0x01
+    0e4fa: movw	r26, r20
+    0e4fc: ld	r27, X
+    0e4fe: std	Y+14, r27	; 0x0e
+    0e500: std	Y+13, r1	; 0x0d
+    0e502: movw	r30, r2
+    0e504: sbiw	r30, 0x02	; 2
+    0e506: ld	r22, Z
+    0e508: ldd	r23, Z+1	; 0x01
+    0e50a: ldd	r30, Y+13	; 0x0d
+    0e50c: ldd	r31, Y+14	; 0x0e
+    0e50e: or	r22, r30
+    0e510: or	r23, r31
+    0e512: ldi	r24, 0x00	; 0
+    0e514: call	0xd00e	;  0xd00e
+    0e518: ldd	r2, Y+1	; 0x01
+    0e51a: ldd	r3, Y+2	; 0x02
+    0e51c: jmp	0xd442	;  0xd442
+
+; opcode 0x3b  get_ledx  handler 0x0e520
+    0e520: ldd	r18, Y+19	; 0x13
+    0e522: ldd	r19, Y+20	; 0x14
+    0e524: subi	r18, 0xFF	; 255
+    0e526: sbci	r19, 0xFF	; 255
+    0e528: std	Y+20, r19	; 0x14
+    0e52a: std	Y+19, r18	; 0x13
+    0e52c: ldi	r22, 0x00	; 0
+    0e52e: ldi	r23, 0x00	; 0
+    0e530: ldi	r24, 0x02	; 2
+    0e532: call	0xd00e	;  0xd00e
+    0e536: ldi	r25, 0x00	; 0
+    0e538: movw	r26, r2
+    0e53a: st	X+, r24
+    0e53c: st	X+, r25
+    0e53e: movw	r2, r26
+    0e540: jmp	0xd442	;  0xd442
+
+; opcode 0x3c  get_console  handler 0x0e544
+    0e544: ldd	r30, Y+19	; 0x13
+    0e546: ldd	r31, Y+20	; 0x14
+    0e548: adiw	r30, 0x01	; 1
+    0e54a: std	Y+20, r31	; 0x14
+    0e54c: std	Y+19, r30	; 0x13
+    0e54e: call	0x321a	;  0x321a
+    0e552: cpi	r24, 0x02	; 2
+    0e554: breq	.+26     	;  0xe570
+    0e556: brcc	.+6      	;  0xe55e
+    0e558: cpi	r24, 0x01	; 1
+    0e55a: breq	.+12     	;  0xe568
+    0e55c: rjmp	.+54     	;  0xe594
+    0e55e: cpi	r24, 0x03	; 3
+    0e560: breq	.+26     	;  0xe57c
+    0e562: cpi	r24, 0x04	; 4
+    0e564: breq	.+34     	;  0xe588
+    0e566: rjmp	.+44     	;  0xe594
+    0e568: movw	r26, r2
+    0e56a: st	X+, r14
+    0e56c: st	X, r15
+    0e56e: rjmp	.+42     	;  0xe59a
+    0e570: ldi	r18, 0x02	; 2
+    0e572: ldi	r19, 0x00	; 0
+    0e574: movw	r30, r2
+    0e576: std	Z+1, r19	; 0x01
+    0e578: st	Z, r18
+    0e57a: rjmp	.+30     	;  0xe59a
+    0e57c: ldi	r30, 0x04	; 4
+    0e57e: ldi	r31, 0x00	; 0
+    0e580: movw	r26, r2
+    0e582: st	X+, r30
+    0e584: st	X, r31
+    0e586: rjmp	.+18     	;  0xe59a
+    0e588: ldi	r30, 0x05	; 5
+    0e58a: ldi	r31, 0x00	; 0
+    0e58c: movw	r26, r2
+    0e58e: st	X+, r30
+    0e590: st	X, r31
+    0e592: rjmp	.+6      	;  0xe59a
+    0e594: movw	r26, r2
+    0e596: st	X+, r1
+    0e598: st	X, r1
+    0e59a: ldi	r27, 0x02	; 2
+    0e59c: add	r2, r27
+    0e59e: adc	r3, r1
+    0e5a0: jmp	0xd442	;  0xd442
+
+; opcode 0x3d  get_controller  handler 0x0e5a4
+    0e5a4: ldd	r30, Y+19	; 0x13
+    0e5a6: ldd	r31, Y+20	; 0x14
+    0e5a8: adiw	r30, 0x01	; 1
+    0e5aa: std	Y+20, r31	; 0x14
+    0e5ac: std	Y+19, r30	; 0x13
+    0e5ae: call	0x559a	;  0x559a
+    0e5b2: andi	r24, 0xF0	; 240
+    0e5b4: cpi	r24, 0x30	; 48
+    0e5b6: breq	.+42     	;  0xe5e2
+    0e5b8: brcc	.+10     	;  0xe5c4
+    0e5ba: cpi	r24, 0x10	; 16
+    0e5bc: breq	.+16     	;  0xe5ce
+    0e5be: cpi	r24, 0x20	; 32
+    0e5c0: breq	.+20     	;  0xe5d6
+    0e5c2: rjmp	.+66     	;  0xe606
+    0e5c4: cpi	r24, 0x40	; 64
+    0e5c6: breq	.+38     	;  0xe5ee
+    0e5c8: cpi	r24, 0x50	; 80
+    0e5ca: breq	.+46     	;  0xe5fa
+    0e5cc: rjmp	.+56     	;  0xe606
+    0e5ce: movw	r26, r2
+    0e5d0: st	X+, r14
+    0e5d2: st	X, r15
+    0e5d4: rjmp	.+54     	;  0xe60c
+    0e5d6: ldi	r18, 0x02	; 2
+    0e5d8: ldi	r19, 0x00	; 0
+    0e5da: movw	r30, r2
+    0e5dc: std	Z+1, r19	; 0x01
+    0e5de: st	Z, r18
+    0e5e0: rjmp	.+42     	;  0xe60c
+    0e5e2: ldi	r30, 0x03	; 3
+    0e5e4: ldi	r31, 0x00	; 0
+    0e5e6: movw	r26, r2
+    0e5e8: st	X+, r30
+    0e5ea: st	X, r31
+    0e5ec: rjmp	.+30     	;  0xe60c
+    0e5ee: ldi	r30, 0x04	; 4
+    0e5f0: ldi	r31, 0x00	; 0
+    0e5f2: movw	r26, r2
+    0e5f4: st	X+, r30
+    0e5f6: st	X, r31
+    0e5f8: rjmp	.+18     	;  0xe60c
+    0e5fa: ldi	r30, 0x05	; 5
+    0e5fc: ldi	r31, 0x00	; 0
+    0e5fe: movw	r26, r2
+    0e600: st	X+, r30
+    0e602: st	X, r31
+    0e604: rjmp	.+6      	;  0xe60c
+    0e606: movw	r26, r2
+    0e608: st	X+, r1
+    0e60a: st	X, r1
+    0e60c: ldi	r27, 0x02	; 2
+    0e60e: add	r2, r27
+    0e610: adc	r3, r1
+    0e612: jmp	0xd442	;  0xd442
+
+; opcode 0x3e  lxor  handler 0x0e616
+    0e616: ldd	r30, Y+19	; 0x13
+    0e618: ldd	r31, Y+20	; 0x14
+    0e61a: adiw	r30, 0x01	; 1
+    0e61c: std	Y+20, r31	; 0x14
+    0e61e: std	Y+19, r30	; 0x13
+    0e620: movw	r30, r2
+    0e622: movw	r20, r2
+    0e624: subi	r20, 0x04	; 4
+    0e626: sbc	r21, r1
+    0e628: ldi	r22, 0x01	; 1
+    0e62a: ld	r25, -Z
+    0e62c: ld	r24, -Z
+    0e62e: or	r24, r25
+    0e630: breq	.+2      	;  0xe634
+    0e632: ldi	r22, 0x00	; 0
+    0e634: movw	r26, r2
+    0e636: sbiw	r26, 0x04	; 4
+    0e638: ldi	r24, 0x01	; 1
+    0e63a: ld	r18, X+
+    0e63c: ld	r19, X
+    0e63e: or	r18, r19
+    0e640: breq	.+2      	;  0xe644
+    0e642: ldi	r24, 0x00	; 0
+    0e644: eor	r24, r22
+    0e646: ldi	r25, 0x00	; 0
+    0e648: movw	r26, r20
+    0e64a: st	X+, r24
+    0e64c: st	X, r25
+    0e64e: movw	r2, r30
+    0e650: jmp	0xd442	;  0xd442
+
+; opcode 0x3f  load_index  handler 0x0e654
+    0e654: movw	r30, r2
+    0e656: ld	r19, -Z
+    0e658: ld	r18, -Z
+    0e65a: ldd	r26, Y+19	; 0x13
+    0e65c: ldd	r27, Y+20	; 0x14
+    0e65e: adiw	r26, 0x01	; 1
+    0e660: ld	r24, X+
+    0e662: ld	r25, X
+    0e664: sbiw	r26, 0x02	; 2
+    0e666: add	r24, r18
+    0e668: adc	r25, r19
+    0e66a: movw	r26, r24
+    0e66c: add	r26, r26
+    0e66e: adc	r27, r27
+    0e670: subi	r26, 0x59	; 89
+    0e672: sbci	r27, 0xFA	; 250
+    0e674: ld	r24, X+
+    0e676: ld	r25, X
+    0e678: std	Z+1, r25	; 0x01
+    0e67a: st	Z, r24
+    0e67c: ldd	r30, Y+19	; 0x13
+    0e67e: ldd	r31, Y+20	; 0x14
+    0e680: adiw	r30, 0x03	; 3
+    0e682: std	Y+20, r31	; 0x14
+    0e684: std	Y+19, r30	; 0x13
+    0e686: jmp	0xd442	;  0xd442
+
+; opcode 0x40  store_index  handler 0x0e68a
+    0e68a: movw	r30, r2
+    0e68c: sbiw	r30, 0x04	; 4
+    0e68e: movw	r26, r2
+    0e690: sbiw	r26, 0x02	; 2
+    0e692: ld	r24, X+
+    0e694: ld	r25, X
+    0e696: ld	r20, Z
+    0e698: ldd	r21, Z+1	; 0x01
+    0e69a: ldd	r26, Y+19	; 0x13
+    0e69c: ldd	r27, Y+20	; 0x14
+    0e69e: adiw	r26, 0x01	; 1
+    0e6a0: ld	r18, X+
+    0e6a2: ld	r19, X
+    0e6a4: sbiw	r26, 0x02	; 2
+    0e6a6: add	r18, r20
+    0e6a8: adc	r19, r21
+    0e6aa: movw	r26, r18
+    0e6ac: add	r26, r26
+    0e6ae: adc	r27, r27
+    0e6b0: subi	r26, 0x59	; 89
+    0e6b2: sbci	r27, 0xFA	; 250
+    0e6b4: st	X+, r24
+    0e6b6: st	X, r25
+    0e6b8: movw	r2, r30
+    0e6ba: ldd	r30, Y+19	; 0x13
+    0e6bc: ldd	r31, Y+20	; 0x14
+    0e6be: adiw	r30, 0x03	; 3
+    0e6c0: std	Y+20, r31	; 0x14
+    0e6c2: std	Y+19, r30	; 0x13
+    0e6c4: jmp	0xd442	;  0xd442
+
+; opcode 0x41  get_slot  handler 0x0e6c8
+    0e6c8: ldd	r18, Y+19	; 0x13
+    0e6ca: ldd	r19, Y+20	; 0x14
+    0e6cc: subi	r18, 0xFF	; 255
+    0e6ce: sbci	r19, 0xFF	; 255
+    0e6d0: std	Y+20, r19	; 0x14
+    0e6d2: std	Y+19, r18	; 0x13
+    0e6d4: lds	r24, 0x0142	;  0x800142
+    0e6d8: ldi	r25, 0x00	; 0
+    0e6da: movw	r26, r2
+    0e6dc: st	X+, r24
+    0e6de: st	X+, r25
+    0e6e0: movw	r2, r26
+    0e6e2: jmp	0xd442	;  0xd442
+
+; opcode 0x42  set_bit  handler 0x0e6e6
+    0e6e6: movw	r26, r2
+    0e6e8: sbiw	r26, 0x02	; 2
+    0e6ea: ldd	r30, Y+19	; 0x13
+    0e6ec: ldd	r31, Y+20	; 0x14
+    0e6ee: ldd	r24, Z+1	; 0x01
+    0e6f0: ldd	r25, Z+2	; 0x02
+    0e6f2: movw	r30, r24
+    0e6f4: add	r30, r30
+    0e6f6: adc	r31, r31
+    0e6f8: subi	r30, 0x59	; 89
+    0e6fa: sbci	r31, 0xFA	; 250
+    0e6fc: movw	r18, r14
+    0e6fe: ld	r0, X
+    0e700: rjmp	.+4      	;  0xe706
+    0e702: add	r18, r18
+    0e704: adc	r19, r19
+    0e706: dec	r0
+    0e708: brpl	.-8      	;  0xe702
+    0e70a: ld	r24, Z
+    0e70c: ldd	r25, Z+1	; 0x01
+    0e70e: or	r24, r18
+    0e710: or	r25, r19
+    0e712: std	Z+1, r25	; 0x01
+    0e714: st	Z, r24
+    0e716: movw	r2, r26
+    0e718: ldd	r18, Y+19	; 0x13
+    0e71a: ldd	r19, Y+20	; 0x14
+    0e71c: subi	r18, 0xFD	; 253
+    0e71e: sbci	r19, 0xFF	; 255
+    0e720: std	Y+20, r19	; 0x14
+    0e722: std	Y+19, r18	; 0x13
+    0e724: jmp	0xd442	;  0xd442
+
+; opcode 0x43  clear_bit  handler 0x0e728
+    0e728: movw	r26, r2
+    0e72a: sbiw	r26, 0x02	; 2
+    0e72c: ldd	r30, Y+19	; 0x13
+    0e72e: ldd	r31, Y+20	; 0x14
+    0e730: ldd	r24, Z+1	; 0x01
+    0e732: ldd	r25, Z+2	; 0x02
+    0e734: movw	r30, r24
+    0e736: add	r30, r30
+    0e738: adc	r31, r31
+    0e73a: subi	r30, 0x59	; 89
+    0e73c: sbci	r31, 0xFA	; 250
+    0e73e: movw	r18, r14
+    0e740: ld	r0, X
+    0e742: rjmp	.+4      	;  0xe748
+    0e744: add	r18, r18
+    0e746: adc	r19, r19
+    0e748: dec	r0
+    0e74a: brpl	.-8      	;  0xe744
+    0e74c: com	r18
+    0e74e: com	r19
+    0e750: ld	r24, Z
+    0e752: ldd	r25, Z+1	; 0x01
+    0e754: and	r24, r18
+    0e756: and	r25, r19
+    0e758: std	Z+1, r25	; 0x01
+    0e75a: st	Z, r24
+    0e75c: movw	r2, r26
+    0e75e: ldd	r18, Y+19	; 0x13
+    0e760: ldd	r19, Y+20	; 0x14
+    0e762: subi	r18, 0xFD	; 253
+    0e764: sbci	r19, 0xFF	; 255
+    0e766: std	Y+20, r19	; 0x14
+    0e768: std	Y+19, r18	; 0x13
+    0e76a: jmp	0xd442	;  0xd442
+
+; opcode 0x44  test_bit  handler 0x0e76e
+    0e76e: ldd	r20, Y+19	; 0x13
+    0e770: ldd	r21, Y+20	; 0x14
+    0e772: subi	r20, 0xFF	; 255
+    0e774: sbci	r21, 0xFF	; 255
+    0e776: std	Y+20, r21	; 0x14
+    0e778: std	Y+19, r20	; 0x13
+    0e77a: movw	r30, r2
+    0e77c: sbiw	r30, 0x02	; 2
+    0e77e: movw	r26, r2
+    0e780: sbiw	r26, 0x04	; 4
+    0e782: movw	r18, r14
+    0e784: ld	r0, Z
+    0e786: rjmp	.+4      	;  0xe78c
+    0e788: add	r18, r18
+    0e78a: adc	r19, r19
+    0e78c: dec	r0
+    0e78e: brpl	.-8      	;  0xe788
+    0e790: ld	r24, X+
+    0e792: ld	r25, X
+    0e794: sbiw	r26, 0x01	; 1
+    0e796: and	r24, r18
+    0e798: and	r25, r19
+    0e79a: st	X+, r24
+    0e79c: st	X, r25
+    0e79e: movw	r2, r30
+    0e7a0: jmp	0xd442	;  0xd442
+
+; opcode 0x45  set_bits  handler 0x0e7a4
+    0e7a4: movw	r22, r2
+    0e7a6: subi	r22, 0x06	; 6
+    0e7a8: sbc	r23, r1
+    0e7aa: ldd	r26, Y+19	; 0x13
+    0e7ac: ldd	r27, Y+20	; 0x14
+    0e7ae: adiw	r26, 0x01	; 1
+    0e7b0: ld	r18, X+
+    0e7b2: ld	r19, X
+    0e7b4: sbiw	r26, 0x02	; 2
+    0e7b6: movw	r26, r2
+    0e7b8: sbiw	r26, 0x04	; 4
+    0e7ba: ld	r30, X
+    0e7bc: std	Y+1, r30	; 0x01
+    0e7be: movw	r30, r18
+    0e7c0: add	r30, r30
+    0e7c2: adc	r31, r31
+    0e7c4: subi	r30, 0x59	; 89
+    0e7c6: sbci	r31, 0xFA	; 250
+    0e7c8: adiw	r26, 0x02	; 2
+    0e7ca: ld	r18, X+
+    0e7cc: ld	r19, X
+    0e7ce: ldd	r0, Y+1	; 0x01
+    0e7d0: rjmp	.+4      	;  0xe7d6
+    0e7d2: add	r18, r18
+    0e7d4: adc	r19, r19
+    0e7d6: dec	r0
+    0e7d8: brpl	.-8      	;  0xe7d2
+    0e7da: com	r18
+    0e7dc: com	r19
+    0e7de: ld	r20, Z
+    0e7e0: ldd	r21, Z+1	; 0x01
+    0e7e2: and	r18, r20
+    0e7e4: and	r19, r21
+    0e7e6: movw	r26, r22
+    0e7e8: ld	r24, X+
+    0e7ea: ld	r25, X
+    0e7ec: ldd	r0, Y+1	; 0x01
+    0e7ee: rjmp	.+4      	;  0xe7f4
+    0e7f0: add	r24, r24
+    0e7f2: adc	r25, r25
+    0e7f4: dec	r0
+    0e7f6: brpl	.-8      	;  0xe7f0
+    0e7f8: or	r24, r18
+    0e7fa: or	r25, r19
+    0e7fc: std	Z+1, r25	; 0x01
+    0e7fe: st	Z, r24
+    0e800: movw	r2, r22
+    0e802: ldd	r30, Y+19	; 0x13
+    0e804: ldd	r31, Y+20	; 0x14
+    0e806: adiw	r30, 0x03	; 3
+    0e808: std	Y+20, r31	; 0x14
+    0e80a: std	Y+19, r30	; 0x13
+    0e80c: jmp	0xd442	;  0xd442
+
+; opcode 0x46  get_bits  handler 0x0e810
+    0e810: ldd	r18, Y+19	; 0x13
+    0e812: ldd	r19, Y+20	; 0x14
+    0e814: subi	r18, 0xFF	; 255
+    0e816: sbci	r19, 0xFF	; 255
+    0e818: std	Y+20, r19	; 0x14
+    0e81a: std	Y+19, r18	; 0x13
+    0e81c: movw	r22, r2
+    0e81e: subi	r22, 0x04	; 4
+    0e820: sbc	r23, r1
+    0e822: movw	r26, r22
+    0e824: ld	r20, X
+    0e826: sbiw	r26, 0x02	; 2
+    0e828: ldi	r30, 0x02	; 2
+    0e82a: sub	r2, r30
+    0e82c: sbc	r3, r1
+    0e82e: movw	r30, r2
+    0e830: ld	r18, Z
+    0e832: ldd	r19, Z+1	; 0x01
+    0e834: mov	r0, r20
+    0e836: rjmp	.+4      	;  0xe83c
+    0e838: add	r18, r18
+    0e83a: adc	r19, r19
+    0e83c: dec	r0
+    0e83e: brpl	.-8      	;  0xe838
+    0e840: ld	r24, X+
+    0e842: ld	r25, X
+    0e844: sbiw	r26, 0x01	; 1
+    0e846: and	r24, r18
+    0e848: and	r25, r19
+    0e84a: rjmp	.+4      	;  0xe850
+    0e84c: asr	r25
+    0e84e: ror	r24
+    0e850: dec	r20
+    0e852: brpl	.-8      	;  0xe84c
+    0e854: st	X+, r24
+    0e856: st	X, r25
+    0e858: movw	r2, r22
+    0e85a: jmp	0xd442	;  0xd442
+
+; opcode 0x47  load_i8  handler 0x0e85e
+    0e85e: ldd	r18, Y+19	; 0x13
+    0e860: ldd	r19, Y+20	; 0x14
+    0e862: subi	r18, 0xFF	; 255
+    0e864: sbci	r19, 0xFF	; 255
+    0e866: std	Y+20, r19	; 0x14
+    0e868: std	Y+19, r18	; 0x13
+    0e86a: movw	r30, r2
+    0e86c: ld	r27, -Z
+    0e86e: ld	r26, -Z
+    0e870: subi	r26, 0xC0	; 192
+    0e872: sbci	r27, 0xF8	; 248
+    0e874: ld	r24, X
+    0e876: eor	r25, r25
+    0e878: sbrc	r24, 7
+    0e87a: com	r25
+    0e87c: std	Z+1, r25	; 0x01
+    0e87e: st	Z, r24
+    0e880: jmp	0xd442	;  0xd442
+
+; opcode 0x48  load_u8  handler 0x0e884
+    0e884: ldd	r20, Y+19	; 0x13
+    0e886: ldd	r21, Y+20	; 0x14
+    0e888: subi	r20, 0xFF	; 255
+    0e88a: sbci	r21, 0xFF	; 255
+    0e88c: std	Y+20, r21	; 0x14
+    0e88e: std	Y+19, r20	; 0x13
+    0e890: movw	r30, r2
+    0e892: ld	r27, -Z
+    0e894: ld	r26, -Z
+    0e896: subi	r26, 0xC0	; 192
+    0e898: sbci	r27, 0xF8	; 248
+    0e89a: ld	r24, X
+    0e89c: ldi	r25, 0x00	; 0
+    0e89e: std	Z+1, r25	; 0x01
+    0e8a0: st	Z, r24
+    0e8a2: jmp	0xd442	;  0xd442
+
+; opcode 0x49  load_i16  handler 0x0e8a6
+    0e8a6: ldd	r22, Y+19	; 0x13
+    0e8a8: ldd	r23, Y+20	; 0x14
+    0e8aa: subi	r22, 0xFF	; 255
+    0e8ac: sbci	r23, 0xFF	; 255
+    0e8ae: std	Y+20, r23	; 0x14
+    0e8b0: std	Y+19, r22	; 0x13
+    0e8b2: movw	r30, r2
+    0e8b4: ld	r27, -Z
+    0e8b6: ld	r26, -Z
+    0e8b8: subi	r26, 0xC0	; 192
+    0e8ba: sbci	r27, 0xF8	; 248
+    0e8bc: ld	r24, X+
+    0e8be: ld	r25, X
+    0e8c0: std	Z+1, r25	; 0x01
+    0e8c2: st	Z, r24
+    0e8c4: jmp	0xd442	;  0xd442
+
+; opcode 0x4a  set_bit_local  handler 0x0e8c8
+    0e8c8: movw	r26, r2
+    0e8ca: sbiw	r26, 0x02	; 2
+    0e8cc: ldd	r30, Y+19	; 0x13
+    0e8ce: ldd	r31, Y+20	; 0x14
+    0e8d0: ldd	r24, Z+1	; 0x01
+    0e8d2: ldd	r25, Z+2	; 0x02
+    0e8d4: movw	r30, r24
+    0e8d6: add	r30, r30
+    0e8d8: adc	r31, r31
+    0e8da: add	r30, r4
+    0e8dc: adc	r31, r5
+    0e8de: movw	r24, r14
+    0e8e0: ld	r0, X
+    0e8e2: rjmp	.+4      	;  0xe8e8
+    0e8e4: add	r24, r24
+    0e8e6: adc	r25, r25
+    0e8e8: dec	r0
+    0e8ea: brpl	.-8      	;  0xe8e4
+    0e8ec: ld	r18, Z
+    0e8ee: ldd	r19, Z+1	; 0x01
+    0e8f0: or	r24, r18
+    0e8f2: or	r25, r19
+    0e8f4: std	Z+1, r25	; 0x01
+    0e8f6: st	Z, r24
+    0e8f8: movw	r2, r26
+    0e8fa: ldd	r18, Y+19	; 0x13
+    0e8fc: ldd	r19, Y+20	; 0x14
+    0e8fe: subi	r18, 0xFD	; 253
+    0e900: sbci	r19, 0xFF	; 255
+    0e902: std	Y+20, r19	; 0x14
+    0e904: std	Y+19, r18	; 0x13
+    0e906: jmp	0xd442	;  0xd442
+
+; opcode 0x4b  clear_bit_local  handler 0x0e90a
+    0e90a: movw	r26, r2
+    0e90c: sbiw	r26, 0x02	; 2
+    0e90e: ldd	r30, Y+19	; 0x13
+    0e910: ldd	r31, Y+20	; 0x14
+    0e912: ldd	r24, Z+1	; 0x01
+    0e914: ldd	r25, Z+2	; 0x02
+    0e916: movw	r30, r24
+    0e918: add	r30, r30
+    0e91a: adc	r31, r31
+    0e91c: add	r30, r4
+    0e91e: adc	r31, r5
+    0e920: movw	r24, r14
+    0e922: ld	r0, X
+    0e924: rjmp	.+4      	;  0xe92a
+    0e926: add	r24, r24
+    0e928: adc	r25, r25
+    0e92a: dec	r0
+    0e92c: brpl	.-8      	;  0xe926
+    0e92e: com	r24
+    0e930: com	r25
+    0e932: ld	r18, Z
+    0e934: ldd	r19, Z+1	; 0x01
+    0e936: and	r24, r18
+    0e938: and	r25, r19
+    0e93a: std	Z+1, r25	; 0x01
+    0e93c: st	Z, r24
+    0e93e: movw	r2, r26
+    0e940: ldd	r18, Y+19	; 0x13
+    0e942: ldd	r19, Y+20	; 0x14
+    0e944: subi	r18, 0xFD	; 253
+    0e946: sbci	r19, 0xFF	; 255
+    0e948: std	Y+20, r19	; 0x14
+    0e94a: std	Y+19, r18	; 0x13
+    0e94c: jmp	0xd442	;  0xd442
+
+; opcode 0x4c  set_bits_local  handler 0x0e950
+    0e950: movw	r22, r2
+    0e952: subi	r22, 0x06	; 6
+    0e954: sbc	r23, r1
+    0e956: ldd	r26, Y+19	; 0x13
+    0e958: ldd	r27, Y+20	; 0x14
+    0e95a: adiw	r26, 0x01	; 1
+    0e95c: ld	r30, X+
+    0e95e: ld	r31, X
+    0e960: sbiw	r26, 0x02	; 2
+    0e962: add	r30, r30
+    0e964: adc	r31, r31
+    0e966: add	r30, r4
+    0e968: adc	r31, r5
+    0e96a: movw	r18, r2
+    0e96c: subi	r18, 0x04	; 4
+    0e96e: sbc	r19, r1
+    0e970: movw	r26, r18
+    0e972: ld	r27, X
+    0e974: std	Y+1, r27	; 0x01
+    0e976: movw	r26, r2
+    0e978: sbiw	r26, 0x02	; 2
+    0e97a: ld	r18, X+
+    0e97c: ld	r19, X
+    0e97e: ldd	r0, Y+1	; 0x01
+    0e980: rjmp	.+4      	;  0xe986
+    0e982: add	r18, r18
+    0e984: adc	r19, r19
+    0e986: dec	r0
+    0e988: brpl	.-8      	;  0xe982
+    0e98a: com	r18
+    0e98c: com	r19
+    0e98e: ld	r20, Z
+    0e990: ldd	r21, Z+1	; 0x01
+    0e992: and	r18, r20
+    0e994: and	r19, r21
+    0e996: movw	r26, r22
+    0e998: ld	r24, X+
+    0e99a: ld	r25, X
+    0e99c: ldd	r0, Y+1	; 0x01
+    0e99e: rjmp	.+4      	;  0xe9a4
+    0e9a0: add	r24, r24
+    0e9a2: adc	r25, r25
+    0e9a4: dec	r0
+    0e9a6: brpl	.-8      	;  0xe9a0
+    0e9a8: or	r24, r18
+    0e9aa: or	r25, r19
+    0e9ac: std	Z+1, r25	; 0x01
+    0e9ae: st	Z, r24
+    0e9b0: movw	r2, r22
+    0e9b2: ldd	r30, Y+19	; 0x13
+    0e9b4: ldd	r31, Y+20	; 0x14
+    0e9b6: adiw	r30, 0x03	; 3
+    0e9b8: std	Y+20, r31	; 0x14
+    0e9ba: std	Y+19, r30	; 0x13
+    0e9bc: jmp	0xd442	;  0xd442
+
+; opcode 0x4d  ps4_touchpad  handler 0x0e9c0
+    0e9c0: ldd	r18, Y+19	; 0x13
+    0e9c2: ldd	r19, Y+20	; 0x14
+    0e9c4: subi	r18, 0xFD	; 253
+    0e9c6: sbci	r19, 0xFF	; 255
+    0e9c8: std	Y+2, r19	; 0x02
+    0e9ca: std	Y+1, r18	; 0x01
+    0e9cc: ldd	r26, Y+19	; 0x13
+    0e9ce: ldd	r27, Y+20	; 0x14
+    0e9d0: adiw	r26, 0x01	; 1
+    0e9d2: ld	r24, X
+    0e9d4: call	0x9a84	;  0x9a84
+    0e9d8: movw	r30, r2
+    0e9da: st	Z+, r24
+    0e9dc: st	Z+, r25
+    0e9de: movw	r2, r30
+    0e9e0: ldd	r18, Y+1	; 0x01
+    0e9e2: ldd	r19, Y+2	; 0x02
+    0e9e4: std	Y+20, r19	; 0x14
+    0e9e6: std	Y+19, r18	; 0x13
+    0e9e8: jmp	0xd442	;  0xd442
+
+; opcode 0x4e  get_battery  handler 0x0e9ec
+    0e9ec: ldd	r20, Y+19	; 0x13
+    0e9ee: ldd	r21, Y+20	; 0x14
+    0e9f0: subi	r20, 0xFF	; 255
+    0e9f2: sbci	r21, 0xFF	; 255
+    0e9f4: std	Y+20, r21	; 0x14
+    0e9f6: std	Y+19, r20	; 0x13
+    0e9f8: call	0x55f2	;  0x55f2
+    0e9fc: ldi	r25, 0x00	; 0
+    0e9fe: movw	r26, r2
+    0ea00: st	X+, r24
+    0ea02: st	X+, r25
+    0ea04: movw	r2, r26
+    0ea06: jmp	0xd442	;  0xd442
+
+; opcode 0x4f  nop  handler 0x0ea0a
+    0ea0a: ldd	r30, Y+19	; 0x13
+    0ea0c: ldd	r31, Y+20	; 0x14
+    0ea0e: adiw	r30, 0x01	; 1
+    0ea10: std	Y+20, r31	; 0x14
+    0ea12: std	Y+19, r30	; 0x13
+    0ea14: jmp	0xd442	;  0xd442
+
+; opcode 0x50  ps4_authtimeout  handler 0x0ea18
+    0ea18: ldd	r18, Y+19	; 0x13
+    0ea1a: ldd	r19, Y+20	; 0x14
+    0ea1c: subi	r18, 0xFF	; 255
+    0ea1e: sbci	r19, 0xFF	; 255
+    0ea20: std	Y+20, r19	; 0x14
+    0ea22: std	Y+19, r18	; 0x13
+    0ea24: ldi	r24, 0x00	; 0
+    0ea26: call	0x4340	;  0x4340
+    0ea2a: ldi	r25, 0x00	; 0
+    0ea2c: movw	r26, r2
+    0ea2e: st	X+, r24
+    0ea30: st	X+, r25
+    0ea32: movw	r2, r26
+    0ea34: jmp	0xd442	;  0xd442
+
+; opcode 0x51  output_reconnection  handler 0x0ea38
+    0ea38: ldd	r30, Y+19	; 0x13
+    0ea3a: ldd	r31, Y+20	; 0x14
+    0ea3c: adiw	r30, 0x01	; 1
+    0ea3e: std	Y+20, r31	; 0x14
+    0ea40: std	Y+19, r30	; 0x13
+    0ea42: ldi	r24, 0x01	; 1
+    0ea44: call	0x4340	;  0x4340
+    0ea48: jmp	0xd442	;  0xd442
+
+; opcode 0x52  get_ctrlbutton  handler 0x0ea4c
+    0ea4c: ldd	r18, Y+19	; 0x13
+    0ea4e: ldd	r19, Y+20	; 0x14
+    0ea50: subi	r18, 0xFF	; 255
+    0ea52: sbci	r19, 0xFF	; 255
+    0ea54: std	Y+20, r19	; 0x14
+    0ea56: std	Y+19, r18	; 0x13
+    0ea58: call	0x105a0	;  0x105a0
+    0ea5c: ldi	r25, 0x00	; 0
+    0ea5e: movw	r26, r2
+    0ea60: st	X+, r24
+    0ea62: st	X+, r25
+    0ea64: movw	r2, r26
+    0ea66: jmp	0xd442	;  0xd442
+
+; opcode 0x53  output_protocol  handler 0x0ea6a
+    0ea6a: ldd	r30, Y+19	; 0x13
+    0ea6c: ldd	r31, Y+20	; 0x14
+    0ea6e: adiw	r30, 0x02	; 2
+    0ea70: std	Y+2, r31	; 0x02
+    0ea72: std	Y+1, r30	; 0x01
+    0ea74: ldd	r26, Y+19	; 0x13
+    0ea76: ldd	r27, Y+20	; 0x14
+    0ea78: adiw	r26, 0x01	; 1
+    0ea7a: ld	r24, X
+    0ea7c: ldi	r25, 0x00	; 0
+    0ea7e: cpi	r24, 0x04	; 4
+    0ea80: cpc	r25, r1
+    0ea82: brlt	.+2      	;  0xea86
+    0ea84: sbiw	r24, 0x01	; 1
+    0ea86: ldi	r25, 0x01	; 1
+    0ea88: sts	0x013F, r25	;  0x80013f
+    0ea8c: ldi	r22, 0x00	; 0
+    0ea8e: ldi	r23, 0x00	; 0
+    0ea90: call	0x31b6	;  0x31b6
+    0ea94: ldd	r30, Y+1	; 0x01
+    0ea96: ldd	r31, Y+2	; 0x02
+    0ea98: std	Y+20, r31	; 0x14
+    0ea9a: std	Y+19, r30	; 0x13
+    0ea9c: jmp	0xd442	;  0xd442
+
+; opcode 0x54  ps4_set_touchpad  handler 0x0eaa0
+    0eaa0: ldd	r18, Y+19	; 0x13
+    0eaa2: ldd	r19, Y+20	; 0x14
+    0eaa4: subi	r18, 0xFF	; 255
+    0eaa6: sbci	r19, 0xFF	; 255
+    0eaa8: std	Y+20, r19	; 0x14
+    0eaaa: std	Y+19, r18	; 0x13
+    0eaac: movw	r30, r2
+    0eaae: sbiw	r30, 0x04	; 4
+    0eab0: ldi	r18, 0xFF	; 255
+    0eab2: ldi	r19, 0xFF	; 255
+    0eab4: ldi	r26, 0x1D	; 29
+    0eab6: ldi	r27, 0x07	; 7
+    0eab8: st	X+, r18
+    0eaba: st	X, r19
+    0eabc: ld	r24, Z
+    0eabe: ldi	r26, 0x17	; 23
+    0eac0: ldi	r27, 0x07	; 7
+    0eac2: st	X, r24
+    0eac4: movw	r26, r2
+    0eac6: sbiw	r26, 0x02	; 2
+    0eac8: ld	r24, X
+    0eaca: ldi	r26, 0x1B	; 27
+    0eacc: ldi	r27, 0x07	; 7
+    0eace: st	X, r24
+    0ead0: movw	r2, r30
+    0ead2: jmp	0xd442	;  0xd442
+
+; opcode 0x55  random  handler 0x0ead6
+    0ead6: ldd	r30, Y+19	; 0x13
+    0ead8: ldd	r31, Y+20	; 0x14
+    0eada: adiw	r30, 0x01	; 1
+    0eadc: std	Y+20, r31	; 0x14
+    0eade: std	Y+19, r30	; 0x13
+    0eae0: movw	r26, r2
+    0eae2: ld	r23, -X
+    0eae4: ld	r22, -X
+    0eae6: std	Y+2, r27	; 0x02
+    0eae8: std	Y+1, r26	; 0x01
+    0eaea: ldi	r27, 0x04	; 4
+    0eaec: sub	r2, r27
+    0eaee: sbc	r3, r1
+    0eaf0: movw	r30, r2
+    0eaf2: ld	r24, Z
+    0eaf4: ldd	r25, Z+1	; 0x01
+    0eaf6: call	0xcf78	;  0xcf78
+    0eafa: movw	r26, r2
+    0eafc: st	X+, r24
+    0eafe: st	X, r25
+    0eb00: ldd	r2, Y+1	; 0x01
+    0eb02: ldd	r3, Y+2	; 0x02
+    0eb04: jmp	0xd442	;  0xd442
+

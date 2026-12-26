@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "description": "Only for the tests: the AVR emulator",
+  "devDependencies": { "avr8js": "0.21.1" }
+}

@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.fw2 binary
+*.download binary
+*.bin binary
